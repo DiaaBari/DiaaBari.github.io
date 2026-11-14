@@ -54,7 +54,7 @@ nav.site a:hover{color:var(--terracotta);text-decoration:none}
 .section .sub{text-align:center;color:var(--muted);margin-bottom:32px}
 
 /* ── App cards ── */
-.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.apps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px;margin-top:24px}
 .app{background:var(--card);border:1.5px solid var(--line);border-radius:var(--radius);
   padding:24px;box-shadow:var(--shadow);display:flex;flex-direction:column}
 .app .head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
@@ -63,14 +63,9 @@ nav.site a:hover{color:var(--terracotta);text-decoration:none}
 .app p{color:var(--muted);font-size:16px;flex:1 0 auto;margin-bottom:16px}
 
 /* ── Store links ── */
-.stores{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.store{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:#fff;
-  border-radius:12px;padding:8px 15px;font-size:15px;font-weight:500;
-  transition:transform .15s,box-shadow .15s}
-.store:hover{transform:translateY(-2px);text-decoration:none;color:#fff;box-shadow:var(--shadow)}
-.store svg{width:19px;height:19px;flex:0 0 auto;fill:#fff}
-.store.soon{opacity:.45;cursor:default}
-.store.soon:hover{transform:none;box-shadow:none}
+.stores{display:flex;align-items:center;flex-wrap:wrap;column-gap:4px;margin-bottom:14px}
+.stores img{display:block;width:auto}
+.stores a:focus-visible{outline:2px solid var(--terracotta-dark);outline-offset:2px}
 
 /* ── Legal links row ── */
 .legal{display:flex;gap:8px;flex-wrap:wrap;font-size:15px;
