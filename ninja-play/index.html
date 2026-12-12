@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,"><title>نينجا بول</title>
+<body style="background:#101d24;color:ivory">
+<p id="message" style="text-align:center;margin:25vh auto;font:20px sans-serif">جارٍ تحميل اللعبة…</p>
+<script>
+(async()=>{
+  const message=document.getElementById('message');
+  const hash=location.hash.slice(1);
+  if(!/^[a-f0-9]{64}$/.test(hash)){
+    message.textContent='افتح رابط اللعبة الكامل المرسل إليك.';
+    return;
+  }
+  try{
+    const raw=Uint8Array.from(hash.match(/../g),b=>parseInt(b,16));
+    const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+    const response=await fetch('game.bin?v=96e403e85b',{cache:'no-cache'});
+    if(!response.ok)throw Error();
+    const bytes=new Uint8Array(await response.arrayBuffer());
+    const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},key,bytes.subarray(12));
+    const start=4+new DataView(data).getUint32(0,true);
+    const {offsets,js,css,html}=JSON.parse(new TextDecoder().decode(new Uint8Array(data,4,start-4)));
+    window.gameFiles={};
+    for(const [name,[a,b,type]] of Object.entries(offsets)){
+      window.gameFiles[name]=URL.createObjectURL(new Blob([new Uint8Array(data,start+a,b-a)],{type}));
+    }
+    const style=document.createElement('style');
+    style.textContent=css.replace(/url\(\.\.\/(.*?)\)/g,(_,file)=>'url('+window.gameFiles['./'+file]+')');
+    document.head.append(style);
+    document.body.removeAttribute('style');
+    document.body.innerHTML=html;
+    const script=document.createElement('script');
+    script.type='module';
+    script.textContent=js;
+    document.body.append(script);
+  }catch{
+    message.textContent='تعذّر تحميل اللعبة. افتح الرابط الكامل وحاول مرّة ثانية.';
+  }
+})();
+</script>
+</body></html>
