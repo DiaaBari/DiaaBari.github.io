@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html data-preview-regions lang="ar" dir="rtl">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
@@ -18,7 +18,7 @@
   try{
     const raw=Uint8Array.from(hash.match(/../g),b=>parseInt(b,16));
     const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-    const response=await fetch('game.bin?v=6a03b043da',{cache:'no-cache'});
+    const response=await fetch('game.bin?v=78501a7547',{cache:'no-cache'});
     if(!response.ok)throw Error();
     const bytes=new Uint8Array(await response.arrayBuffer());
     const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},key,bytes.subarray(12));
