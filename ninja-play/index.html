@@ -10,6 +10,11 @@
 <script>
 (async()=>{
   const message=document.getElementById('message');
+  const url = new URL(location.href);
+  if (!url.searchParams.has("mode")) {
+    url.searchParams.set("mode", "game");
+    history.replaceState(null, "", url);
+  }
   const hash=location.hash.slice(1);
   if(!/^[a-f0-9]{64}$/.test(hash)){
     message.textContent='افتح رابط اللعبة الكامل المرسل إليك.';
@@ -18,7 +23,7 @@
   try{
     const raw=Uint8Array.from(hash.match(/../g),b=>parseInt(b,16));
     const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-    const response=await fetch('game.bin?v=e576f64b8e',{cache:'no-cache'});
+    const response=await fetch('game.bin?v=61207b133b',{cache:'no-cache'});
     if(!response.ok)throw Error();
     const bytes=new Uint8Array(await response.arrayBuffer());
     const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},key,bytes.subarray(12));
