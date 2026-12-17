@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="300" viewBox="0 0 440 300" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="reed" x2="0" y2="1">
+      <stop stop-color="#ffcf71"/><stop offset=".4" stop-color="#ec9733"/><stop offset="1" stop-color="#95420e"/>
+    </linearGradient>
+    <pattern id="weave" width="64" height="24" patternUnits="userSpaceOnUse">
+      <rect width="64" height="24" fill="#602608"/>
+      <g fill="url(#reed)">
+        <rect width="62" height="11" rx="4"/>
+        <rect x="-32" y="12" width="62" height="11" rx="4"/>
+        <rect x="32" y="12" width="62" height="11" rx="4"/>
+      </g>
+    </pattern>
+    <radialGradient id="shade">
+      <stop stop-color="#793107" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#401400" stop-opacity=".8"/>
+    </radialGradient>
+    <pattern id="braid" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <rect width="28" height="28" fill="#a44a0d"/>
+      <rect width="25" height="28" fill="#f39828"/>
+      <rect width="11" height="28" fill="#ffce65"/>
+    </pattern>
+  </defs>
+  <rect x="14" y="8" width="412" height="288" rx="76" fill="url(#weave)" stroke="#75300c" stroke-width="5"/>
+  <rect x="11" y="10" width="418" height="248" rx="68" fill="url(#weave)" stroke="#79370b" stroke-width="21"/>
+  <rect x="11" y="10" width="418" height="248" rx="68" fill="url(#shade)" stroke="url(#braid)" stroke-width="15"/>
+</svg>
