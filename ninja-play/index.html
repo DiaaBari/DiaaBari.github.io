@@ -18,7 +18,7 @@
   try{
     const raw=Uint8Array.from(hash.match(/../g),b=>parseInt(b,16));
     const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-    const response=await fetch('game.bin?v=a75cf2fd90',{cache:'no-cache'});
+    const response=await fetch('game.bin?v=0f6ef1d204',{cache:'no-cache'});
     if(!response.ok)throw Error();
     const bytes=new Uint8Array(await response.arrayBuffer());
     const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},key,bytes.subarray(12));
