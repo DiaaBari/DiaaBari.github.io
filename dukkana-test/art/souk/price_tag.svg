@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" stroke="#763511" stroke-width="4" stroke-linejoin="round">
+<defs>
+<linearGradient id="wood" x2="0" y2="1"><stop stop-color="#ffcf77"/><stop offset=".22" stop-color="#ef9935"/><stop offset="1" stop-color="#ac4e1f"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffb726"/><stop offset=".69" stop-color="#ff7b14"/><stop offset="1" stop-color="#de5013"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#55edce"/><stop offset=".68" stop-color="#07bcb7"/><stop offset="1" stop-color="#008b93"/></linearGradient>
+</defs>
+<rect x="8" y="8" width="584" height="384" rx="66" fill="#fff2c1"/><rect x="27" y="27" width="546" height="346" rx="52" fill="none" stroke="#da8b31" stroke-dasharray="12 8"/>
+</svg>

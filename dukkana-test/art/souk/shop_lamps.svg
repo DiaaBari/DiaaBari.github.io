@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 110" stroke="#763511" stroke-width="4" stroke-linejoin="round">
+<defs>
+<linearGradient id="wood" x2="0" y2="1"><stop stop-color="#ffcf77"/><stop offset=".22" stop-color="#ef9935"/><stop offset="1" stop-color="#ac4e1f"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffb726"/><stop offset=".69" stop-color="#ff7b14"/><stop offset="1" stop-color="#de5013"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#55edce"/><stop offset=".68" stop-color="#07bcb7"/><stop offset="1" stop-color="#008b93"/></linearGradient>
+</defs>
+<path d="M4 4Q300 94 596 4" fill="none"/><g transform="translate(41 21.43798062653223)"><path d="M0 0v15"/><circle cy="26" r="13" fill="#ffe960"/><circle cy="26" r="6" stroke="none" fill="#ffffce"/></g>
+<g transform="translate(115 33.33381768964687)"><path d="M0 0v15"/><circle cy="26" r="13" fill="#ffe960"/><circle cy="26" r="6" stroke="none" fill="#ffffce"/></g>
+<g transform="translate(189 42.43849720598399)"><path d="M0 0v15"/><circle cy="26" r="13" fill="#ffe960"/><circle cy="26" r="6" stroke="none" fill="#ffffce"/></g>
+<g transform="translate(263 47.365914253306606)"><path d="M0 0v15"/><circle cy="26" r="13" fill="#ffe960"/><circle cy="26" r="6" stroke="none" fill="#ffffce"/></g>
+<g transform="translate(337 47.365914253306606)"><path d="M0 0v15"/><circle cy="26" r="13" fill="#ffe960"/><circle cy="26" r="6" stroke="none" fill="#ffffce"/></g>
+<g transform="translate(411 42.43849720598399)"><path d="M0 0v15"/><circle cy="26" r="13" fill="#ffe960"/><circle cy="26" r="6" stroke="none" fill="#ffffce"/></g>
+<g transform="translate(485 33.33381768964687)"><path d="M0 0v15"/><circle cy="26" r="13" fill="#ffe960"/><circle cy="26" r="6" stroke="none" fill="#ffffce"/></g>
+<g transform="translate(559 21.437980626532244)"><path d="M0 0v15"/><circle cy="26" r="13" fill="#ffe960"/><circle cy="26" r="6" stroke="none" fill="#ffffce"/></g>
+</svg>

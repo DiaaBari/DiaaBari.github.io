@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 147" stroke="#763511" stroke-width="4" stroke-linejoin="round">
+<defs>
+<linearGradient id="wood" x2="0" y2="1"><stop stop-color="#ffcf77"/><stop offset=".22" stop-color="#ef9935"/><stop offset="1" stop-color="#ac4e1f"/></linearGradient>
+<linearGradient id="sun" x2="0" y2="1"><stop stop-color="#ffb726"/><stop offset=".69" stop-color="#ff7b14"/><stop offset="1" stop-color="#de5013"/></linearGradient>
+<linearGradient id="sea" x2="0" y2="1"><stop stop-color="#55edce"/><stop offset=".68" stop-color="#07bcb7"/><stop offset="1" stop-color="#008b93"/></linearGradient>
+</defs>
+<rect x="24" y="13" width="552" height="130" rx="12" fill="#813911"/>
+<g transform="translate(31 28)"><rect width="67" height="108" rx="5" fill="url(#wood)"/><path d="M14 25q-8 30 0 67M48 46q8 20 2 47" stroke="#8f411a" opacity=".35" fill="none"/><circle cx="32" cy="92" r="5" fill="#ffcd52"/></g>
+<g transform="translate(98 28)"><rect width="67" height="108" rx="5" fill="url(#wood)"/><path d="M14 25q-8 30 0 67M48 46q8 20 2 47" stroke="#8f411a" opacity=".35" fill="none"/><circle cx="32" cy="92" r="5" fill="#ffcd52"/></g>
+<g transform="translate(165 28)"><rect width="67" height="108" rx="5" fill="url(#wood)"/><path d="M14 25q-8 30 0 67M48 46q8 20 2 47" stroke="#8f411a" opacity=".35" fill="none"/><circle cx="32" cy="92" r="5" fill="#ffcd52"/></g>
+<g transform="translate(232 28)"><rect width="67" height="108" rx="5" fill="url(#wood)"/><path d="M14 25q-8 30 0 67M48 46q8 20 2 47" stroke="#8f411a" opacity=".35" fill="none"/><circle cx="32" cy="92" r="5" fill="#ffcd52"/></g>
+<g transform="translate(299 28)"><rect width="67" height="108" rx="5" fill="url(#wood)"/><path d="M14 25q-8 30 0 67M48 46q8 20 2 47" stroke="#8f411a" opacity=".35" fill="none"/><circle cx="32" cy="92" r="5" fill="#ffcd52"/></g>
+<g transform="translate(366 28)"><rect width="67" height="108" rx="5" fill="url(#wood)"/><path d="M14 25q-8 30 0 67M48 46q8 20 2 47" stroke="#8f411a" opacity=".35" fill="none"/><circle cx="32" cy="92" r="5" fill="#ffcd52"/></g>
+<g transform="translate(433 28)"><rect width="67" height="108" rx="5" fill="url(#wood)"/><path d="M14 25q-8 30 0 67M48 46q8 20 2 47" stroke="#8f411a" opacity=".35" fill="none"/><circle cx="32" cy="92" r="5" fill="#ffcd52"/></g>
+<g transform="translate(500 28)"><rect width="67" height="108" rx="5" fill="url(#wood)"/><path d="M14 25q-8 30 0 67M48 46q8 20 2 47" stroke="#8f411a" opacity=".35" fill="none"/><circle cx="32" cy="92" r="5" fill="#ffcd52"/></g>
+<rect x="3" y="3" width="594" height="35" rx="12" fill="url(#wood)"/>
+<path d="M19 10H580" stroke="#ffe391" stroke-linecap="round"/>
+<rect x="17" y="119" width="566" height="23" rx="7" fill="url(#wood)"/>
+</svg>
