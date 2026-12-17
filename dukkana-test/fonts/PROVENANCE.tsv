@@ -1,0 +1,11 @@
+file	family	weight	subset	source	license
+cairo-arabic-700.woff2	Cairo	700	arabic	@fontsource/cairo@5.3.1 files/cairo-arabic-700-normal.woff2	OFL-Cairo.txt
+cairo-arabic-800.woff2	Cairo	800	arabic	@fontsource/cairo@5.3.1 files/cairo-arabic-800-normal.woff2	OFL-Cairo.txt
+cairo-latin-700.woff2	Cairo	700	latin	@fontsource/cairo@5.3.1 files/cairo-latin-700-normal.woff2	OFL-Cairo.txt
+cairo-latin-800.woff2	Cairo	800	latin	@fontsource/cairo@5.3.1 files/cairo-latin-800-normal.woff2	OFL-Cairo.txt
+ibm-plex-sans-arabic-arabic-400.woff2	IBM Plex Sans Arabic	400	arabic	@fontsource/ibm-plex-sans-arabic@5.3.1 files/ibm-plex-sans-arabic-arabic-400-normal.woff2	OFL-IBMPlexSansArabic.txt
+ibm-plex-sans-arabic-latin-400.woff2	IBM Plex Sans Arabic	400	latin	@fontsource/ibm-plex-sans-arabic@5.3.1 files/ibm-plex-sans-arabic-latin-400-normal.woff2	OFL-IBMPlexSansArabic.txt
+tajawal-arabic-400.woff2	Tajawal	400	arabic	@fontsource/tajawal@5.3.1 files/tajawal-arabic-400-normal.woff2	OFL-Tajawal.txt
+tajawal-arabic-700.woff2	Tajawal	700	arabic	@fontsource/tajawal@5.3.1 files/tajawal-arabic-700-normal.woff2	OFL-Tajawal.txt
+tajawal-latin-400.woff2	Tajawal	400	latin	@fontsource/tajawal@5.3.1 files/tajawal-latin-400-normal.woff2	OFL-Tajawal.txt
+tajawal-latin-700.woff2	Tajawal	700	latin	@fontsource/tajawal@5.3.1 files/tajawal-latin-700-normal.woff2	OFL-Tajawal.txt
