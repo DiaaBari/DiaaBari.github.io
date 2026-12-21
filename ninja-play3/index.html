@@ -1,0 +1,90 @@
+<!doctype html>
+<html data-preview-regions lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,"><title>نينجا بول</title>
+<style>
+#boot{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2.2vh;
+  background:radial-gradient(ellipse at 50% 35%,#2f6f86 0%,#163b4c 55%,#0b1d26 100%);color:#fff8e6;font-family:system-ui,sans-serif}
+#boot h1{margin:0;font-size:min(11vh,64px);font-weight:900;letter-spacing:1px;color:#ffd447;
+  text-shadow:0 .08em 0 #b3600f,0 .14em .3em rgba(0,0,0,.45)}
+#ball{width:min(13vh,76px);aspect-ratio:1;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 35% 30%,#4a4f57,#16181c 70%);box-shadow:0 1vh 2vh rgba(0,0,0,.4);animation:roll 1.1s linear infinite}
+#ball::before{content:"";position:absolute;left:-4%;right:-4%;top:36%;height:22%;background:#d8322b;border-radius:3px}
+#ball::after{content:"";position:absolute;width:16%;height:16%;border-radius:50%;background:#fff;top:38%;left:30%;box-shadow:2.2vh 0 0 #fff}
+@keyframes roll{to{transform:rotate(360deg)}}
+#bar{width:min(60vw,420px);height:min(3.4vh,20px);border-radius:999px;background:rgba(0,0,0,.35);
+  border:2px solid rgba(255,230,160,.55);overflow:hidden}
+#fill{height:100%;width:0;border-radius:999px;background:linear-gradient(#ffe36a,#f4a91c);transition:width .2s}
+#bar.wait #fill{width:35%;animation:slide 1.2s ease-in-out infinite alternate}
+@keyframes slide{from{margin-inline-start:0}to{margin-inline-start:65%}}
+#message{margin:0;font-size:min(4.2vh,20px);opacity:.92;text-align:center}
+</style>
+<body>
+<div id="boot"><div id="ball"></div><h1>نينجا بول</h1><div id="bar"><div id="fill"></div></div><p id="message">جارٍ تحميل اللعبة…</p></div>
+<script>
+(async()=>{
+  const message=document.getElementById('message');
+  const url = new URL(location.href);
+  if (!url.searchParams.has("mode")) {
+    url.searchParams.set("mode", "game");
+    history.replaceState(null, "", url);
+  }
+  const hash=location.hash.slice(1);
+  if(!/^[a-f0-9]{64}$/.test(hash)){
+    message.textContent='افتح رابط اللعبة الكامل المرسل إليك.';
+    return;
+  }
+  try{
+    const raw=Uint8Array.from(hash.match(/../g),b=>parseInt(b,16));
+    const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+    const response=await fetch('game.bin?v=aa92c52b11',{cache:'no-cache'});
+    if(!response.ok)throw Error();
+    const bar=document.getElementById('bar'),fill=document.getElementById('fill');
+    const total=+response.headers.get('content-length')||0;
+    let bytes;
+    if(total&&response.body){
+      bytes=new Uint8Array(total);
+      const reader=response.body.getReader();
+      let got=0;
+      for(;;){
+        const {done,value}=await reader.read();
+        if(done)break;
+        if(got+value.length>bytes.length){const grown=new Uint8Array(Math.max(bytes.length*2,got+value.length));grown.set(bytes);bytes=grown;}
+        bytes.set(value,got);got+=value.length;
+        const pct=Math.min(100,Math.floor(got*100/total));
+        fill.style.width=pct+'%';
+        message.textContent='جارٍ تحميل اللعبة… '+pct+'%  ('+(got/1048576).toFixed(1)+' / '+(total/1048576).toFixed(1)+' ميغا)';
+      }
+      bytes=bytes.subarray(0,got);
+    }else{
+      bar.className='wait';
+      bytes=new Uint8Array(await response.arrayBuffer());
+    }
+    bar.className='';fill.style.width='100%';
+    message.textContent='جارٍ تجهيز اللعبة…';
+    await new Promise(r=>setTimeout(r,30));
+    const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},key,bytes.subarray(12));
+    const start=4+new DataView(data).getUint32(0,true);
+    const {offsets,js,css,html}=JSON.parse(new TextDecoder().decode(new Uint8Array(data,4,start-4)));
+    window.gameFiles={};
+    for(const [name,[a,b,type]] of Object.entries(offsets)){
+      window.gameFiles[name]=URL.createObjectURL(new Blob([new Uint8Array(data,start+a,b-a)],{type}));
+    }
+    const style=document.createElement('style');
+    style.textContent=css.replace(/url\(\.\.\/(.*?)\)/g,(_,file)=>'url('+window.gameFiles['./'+file]+')');
+    document.head.append(style);
+    document.body.removeAttribute('style');
+    document.body.innerHTML=html;
+    const script=document.createElement('script');
+    script.type='module';
+    script.textContent=js;
+    document.body.append(script);
+  }catch{
+    message.textContent='تعذّر تحميل اللعبة. افتح الرابط الكامل وحاول مرّة ثانية.';
+  }
+})();
+</script>
+</body></html>
