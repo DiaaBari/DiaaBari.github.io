@@ -240,7 +240,7 @@ function notes(i) {
   save("seen", step);
   journal.classList.remove("fresh");
   const paper = add(page, "div", "", "paper");
-  add(paper, "img").src = i ? "room.webp" : "attic.webp";
+  add(paper, "img").src = scenes[i+1];
   const leaf = add(paper, "div");
   add(leaf, "h3", puzzles[i + 1][0]);
   add(leaf, "p", puzzles[i + 1][1]);
@@ -328,7 +328,7 @@ function route() {
 function card(title, state) {
   panel(title, "chapter");
   if (state < 2) {
-    add(page, "img").src = "room.webp";
+    add(page, "img").src = "art/harbor.webp";
     add(
       page,
       "p",
@@ -395,7 +395,7 @@ function album(n) {
     cover.classList.add("cover");
     return;
   }
-  add(page, "img").src = "room.webp";
+  add(page, "img").src = "art/harbor.webp";
   add(page, "h3", cottage);
   add(
     page,

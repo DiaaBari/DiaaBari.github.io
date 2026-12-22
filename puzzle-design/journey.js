@@ -10,6 +10,15 @@ const targets={
  tower:[tr("المنارة","Lighthouse"),35,28,8,14], chest:[tr("الصندوق","Chest"),34,70,24,22],
  books:[tr("الكتب","Books"),57,35,10,32],boat:[tr("القارب","Boat"),31,38.5,10,10]
 }
+const scenes=[
+ 'attic.webp','attic.webp','room.webp','art/ritual.webp','art/code.webp','art/harbor.webp','art/chest.webp','art/chest.webp'
+]
+const sceneTargets={
+ 1:{key:[47,85.6,16,12]},
+ 3:{lamp:[15,51,20,72],coffee:[36,52,20,73],books:[62,66,28,43]},
+ 5:{boat:[19,68,15,28],tower:[39,40,10,24]},
+ 6:{chest:[35,34,23,30]}
+}
 const puzzles=[
  null,
  [tr("المفتاح المفقود","The lost key"),tr("تركت جدّتك مفتاح البيت بين أغراض الرحلة. هل تراه؟","Grandma left the key among your things. Can you find it?"),['key'],tr("انظر إلى الخريطة أسفل البوصلة.","Look on the map below the compass.")],
@@ -71,8 +80,10 @@ function show(n){
  window.chapterFrame?.(n)
  step=n;index=0
  const play=n>0&&n<7
- picture.classList.toggle('room',n>=2)
- picture.setAttribute('aria-label',n>=2?tr("غرفة الجدّة","Grandma’s room"):tr("مكتب الرحّال","The traveler’s desk"))
+ picture.dataset.stage=n
+ picture.style.backgroundImage='url('+scenes[n]+')'
+ if(n>0&&n<6)new Image().src=scenes[n+1]
+ picture.setAttribute('aria-label',n>=3?puzzles[Math.min(n,6)][0]:n===2?tr("غرفة الجدّة","Grandma’s room"):tr("مكتب الرحّال","The traveler’s desk"))
  picture.replaceChildren();digits.replaceChildren()
  digits.hidden=n!==4
  $('section').classList.toggle('play',play)
@@ -106,10 +117,11 @@ function show(n){
   return
  }
  for(const [id,[name,x,y,w,h]] of Object.entries(targets)){
-  if((id==='key')!==(n===1))continue
+  if(sceneTargets[n]?!sceneTargets[n][id]:id==='key')continue
+  const [cx,cy,width,height]=sceneTargets[n]?.[id]||[x,y,w,h]
   const b=document.createElement('button')
   b.className='spot';b.id=id;b.setAttribute('aria-label',name)
-  b.style.cssText='--x:'+x+';--y:'+y+';--w:'+w+';--h:'+h
+  b.style.cssText='--x:'+cx+';--y:'+cy+';--w:'+width+';--h:'+height
   b.onclick=()=>pick(id)
   picture.append(b)
  }

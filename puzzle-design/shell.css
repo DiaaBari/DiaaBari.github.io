@@ -569,3 +569,11 @@ main section.play .glyph.hand {
 #page .tiles .choice:focus-visible {
   outline-offset: -4px;
 }
+figure[data-stage="3"]{width:79%;right:auto;left:0}
+figure[data-stage="3"]:after{background:linear-gradient(90deg,transparent 72%,#050d20 100%)}
+@media(orientation:portrait){
+ .playing figure[data-stage="3"]{width:100%;background-size:116% 100%}
+ figure[data-stage="3"] .spot{left:calc(var(--x)*1.16%);width:calc(var(--w)*1.16%)}
+ figure[data-stage="3"]:after{background:linear-gradient(transparent 90%,#050d20)}
+}
+.paper img{object-position:left}

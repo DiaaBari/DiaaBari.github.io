@@ -103,7 +103,7 @@ link(tr('سياسة الخصوصية','Privacy policy'),()=>message(tr('خصوص
 link(tr('تواصل معنا','Contact us'),()=>message(tr('تواصل معنا','Contact us'),tr('لم يُحدَّد بريد الدعم بعد.','No support address is configured yet.')))
 const guide=add(rows,'a',tr('دليل الألوان والمكوّنات ↗','Design reference ↗'))
 guide.href='guide.html';guide.target='_blank';guide.rel='noopener'
-add(rows,'small',tr('نسخة تجريبية 5','Preview 5'))
+add(rows,'small',tr('نسخة تجريبية 6','Preview 6'))
 const uid=read('uid',crypto.randomUUID?.()||'')
 if(uid){
  save('uid',uid)
