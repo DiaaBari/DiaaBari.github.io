@@ -1,7 +1,13 @@
 <!doctype html>
 <html data-preview-regions lang="ar" dir="rtl">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="نينجا بول">
+<meta name="theme-color" content="#130e20">
+<link rel="apple-touch-icon" href="icon.png">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,"><title>نينجا بول</title>
@@ -40,7 +46,7 @@
   try{
     const raw=Uint8Array.from(hash.match(/../g),b=>parseInt(b,16));
     const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-    const response=await fetch('game.bin?v=3e2875ddce',{cache:'no-cache'});
+    const response=await fetch('game.bin?v=57848e6d32',{cache:'no-cache'});
     if(!response.ok)throw Error();
     const bar=document.getElementById('bar'),fill=document.getElementById('fill');
     const total=+response.headers.get('content-length')||0;
