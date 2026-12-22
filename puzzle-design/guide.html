@@ -1,0 +1,57 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة الألغاز · دليل التصميم</title>
+<link rel="stylesheet" href="panel.css?v=4">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#08132a;color:#fff4db;font:700 18px/1.5 T,sans-serif}
+main{width:min(1100px,92%);margin:32px auto}a{color:#ffda8e}
+article{padding:clamp(18px,4vw,48px);border-radius:24px;border:1px solid #cc995b;background:linear-gradient(90deg,#07132b55,#07132be6),url(attic.webp) center/cover}
+h1{margin:20px 0 0;font-size:clamp(32px,5vw,64px)}h2{margin:36px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:12px}
+figure{border:1px solid #d1ae703d;border-radius:16px;overflow:hidden;background:#152743;margin:0;padding:12px;text-align:center}
+i{display:block;height:60px;margin:-12px -12px 10px}
+small{color:#e4d4b6;display:block}svg{width:34px;height:34px;color:#ffda8e}
+.flex{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding:12px 0}
+button{font:inherit;color:inherit;min-width:44px;min-height:44px}
+.done{width:auto}.sample:active,.pressed{filter:brightness(.81);transform:translateY(2px)}
+.sample:disabled{background:#b9ad9a;color:#4a4038;cursor:default;box-shadow:none}
+.icon{border-radius:50%;padding:0;background:#f3e9d6;color:#3a2e28}
+.line{border-bottom:1px solid #cc995b55;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:10px}
+</style>
+<main>
+<article><a href="./?v=4">العودة إلى الرحلة ←</a><h1>دليل التصميم</h1>بيت الجدّة · الفصل الأول</article>
+<h2>ألوان المشهد الليلي</h2><div class="grid" id="night"></div>
+<h2>الألوان المرجعية · ج.2</h2><div class="grid" id="palette"></div>
+<h2>الأزرار · عادي، مضغوط، معطّل</h2><div id="states"></div>
+<h2>الأيقونات</h2><div class="grid" id="icons"></div>
+<h2>الخطوط · Tajawal</h2>
+<p>الحجم / ارتفاع السطر / الوزن على اللوحة المرجعية. تعرض العيّنات الخط المتاح بوزني 400 و700.</p>
+<div id="type"></div>
+</main>
+<script>
+function colors(id,list){
+ for(const pair of list.split(' ')){
+  const [name,hex]=pair.split(':')
+  document.getElementById(id).insertAdjacentHTML('beforeend','<figure><i style="background:#'+hex+'"></i>'+name+'<small dir="ltr">#'+hex+(name==='overlay'?' · 60%':'')+'</small></figure>')
+ }
+}
+colors('night','midnight:050D20 panel:0A152B indigo:223959 honey:FFDA8E glow:FFE5A2 amber:E7AE58 ivory:FFF4DB')
+colors('palette','paper:F3E9D6 paperDark:E4D4B6 ink:3A2E28 inkSoft:5E5045 accent:A9521F accentPressed:8A4219 teal:2F6B66 gold:D9A441 success:4F7F43 disabledFill:B9AD9A disabledText:4A4038 onAccent:FFFFFF overlay:1E1612 tealDark:285854')
+for(const [key,label] of [['done','تابع الرحلة'],['secondary','العودة'],['icon','×']]){
+ const row=document.createElement('div')
+ row.className='flex'
+ for(const state of ['','pressed','disabled']){
+  const b=document.createElement('button')
+  b.className='sample '+key+' '+state;b.disabled=state==='disabled';b.textContent=label
+  b.setAttribute('aria-label',key==='icon'?'إغلاق':label)
+  row.append(b)
+ }
+ document.querySelector('#states').append(row)
+}
+for(const [name,d] of Object.entries({'قفل':'M5 10H19V21H5Z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3','صح':'M4 12l5 5L20 6','إغلاق':'M5 5L19 19M5 19L19 5','استعادة':'M4 9a9 9 0 1 1 1 9M4 3v6h6','رابط خارجي':'M13 4h7v7M20 4L10 14M9 5H4v15h15v-5','مشاهدة إعلان':'M2 5h20v14H2Z M10 9v6l5-3Z','تنزيل':'M12 3v12m-5-5 5 5 5-5M3 16v5h18v-5'})){
+ document.querySelector('#icons').insertAdjacentHTML('beforeend','<figure><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg><br>'+name+'</figure>')
+}
+for(const [sample,key,n,h,w] of [['بيت الجدّة','display',96,120,700],['رحلة الألغاز','title',64,84,600],['المفتاح المفقود','heading',48,64,600],['ضوء البيت ما زال مشتعلًا.','body',40,60,400],['تابع الرحلة','button',40,48,600],['الفصل الأول','caption',32,44,500],['رسالة من جدّتي','notebook',44,72,400]]){
+ document.querySelector('#type').insertAdjacentHTML('beforeend','<div class="line"><span style="font-size:'+n/2+'px;font-weight:'+w+';line-height:'+h/n+'">'+sample+'</span><small dir="ltr">'+key+' · '+[n,h,w].join(' / ')+'</small></div>')
+}
+</script></html>

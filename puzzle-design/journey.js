@@ -1,21 +1,23 @@
 const $=s=>document.querySelector(s)
 const picture=$('figure'),action=$('#action'),back=$('#back'),copy=$('p'),bar=$('progress')
-const volume=$('#volume'),size=$('#size')
-const arabic=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d])
+const volume=document.createElement("input")
+const english=read('lang','ar')==='en'
+const tr=(ar,en)=>english?en:ar
+const arabic=String
 const targets={
- key:['المفتاح',47,85.6,16,11], clock:['الساعة',10,20,15,30],
- coffee:['دلّة القهوة',10,64,12,30], lamp:['الفانوس',47,20,9,26],
- tower:['المنارة',35,28,8,14], chest:['الصندوق',34,70,24,22],
- books:['الكتب',57,35,10,32],boat:['القارب',31,38.5,10,10]
+ key:[tr("المفتاح","Key"),47,85.6,16,11], clock:[tr("الساعة","Clock"),10,20,15,30],
+ coffee:[tr("دلّة القهوة","Coffee pot"),10,64,12,30], lamp:[tr("الفانوس","Lantern"),47,20,9,26],
+ tower:[tr("المنارة","Lighthouse"),35,28,8,14], chest:[tr("الصندوق","Chest"),34,70,24,22],
+ books:[tr("الكتب","Books"),57,35,10,32],boat:[tr("القارب","Boat"),31,38.5,10,10]
 }
 const puzzles=[
  null,
- ['المفتاح المفقود','تركت جدّتك مفتاح البيت بين أغراض الرحلة. هل تراه؟',['key'],'انظر إلى الخريطة أسفل البوصلة.'],
- ['نبض البيت','وجدتَ على الصندوق نقشًا يقول «لي عقربان ولا ألسع، لا أنام ولا أبرح مكاني».',['clock'],'ابحث عمّا يقيس الوقت على الجدار.'],
- ['طقوس المساء','المس أغراض جدّتك بالترتيب الذي وصفته «أُضيء عتمتي، وأصبّ قهوتي، ثم أقرأ حكايتي».',['lamp','coffee','books'],'ابدأ بالفانوس، ثم الدلّة، ثم الكتب.'],
- ['شفرة الجدّة','من اليسار، أدخل عدد الفناجين ثم ثمار الرمّان على الوسادة ثم الأقمار. المس الأرقام لتغييرها.',[],'فنجانان وثلاث رمّانات وقمر واحد. رتّبها من اليسار.'],
- ['درب البحّار','دلّ البحّار على طريق العودة. المس مركبه أولًا ثم الضوء الذي يرشده إلى الميناء.',['boat','tower'],'تأمّل القارب والمنارة خلف النافذة.'],
- ['نجمة من ذهب','قالت جدّتك «أودعتُ رسالتي عند نجمة لا تسكن السماء». أين خبّأتها؟',['chest'],'تأمّل النجمة على غطاء الصندوق.']
+ [tr("المفتاح المفقود","The lost key"),tr("تركت جدّتك مفتاح البيت بين أغراض الرحلة. هل تراه؟","Grandma left the key among your things. Can you find it?"),['key'],tr("انظر إلى الخريطة أسفل البوصلة.","Look on the map below the compass.")],
+ [tr("نبض البيت","The heartbeat"),tr("وجدتَ على الصندوق نقشًا يقول «لي عقربان ولا ألسع، لا أنام ولا أبرح مكاني».","A riddle on the chest reads “I have two hands but never clap. I never sleep or leave my place.”"),['clock'],tr("ابحث عمّا يقيس الوقت على الجدار.","What tells time on the wall?")],
+ [tr("طقوس المساء","Evening rituals"),tr("المس أغراض جدّتك بالترتيب الذي وصفته «أُضيء عتمتي، وأصبّ قهوتي، ثم أقرأ حكايتي».","Follow Grandma’s routine in order. “I light the room, pour coffee, then read a story.”"),['lamp','coffee','books'],tr("ابدأ بالفانوس، ثم الدلّة، ثم الكتب.","Start with the lantern, then the coffee pot, then the books.")],
+ [tr("شفرة الجدّة","Grandma’s code"),tr("من اليسار، أدخل عدد الفناجين ثم ثمار الرمّان على الوسادة ثم الأقمار. المس الأرقام لتغييرها.","From the left, count the cups, pomegranates on the cushion and moons. Tap the digits to change them."),[],tr("فنجانان وثلاث رمّانات وقمر واحد. رتّبها من اليسار.","Two cups, three pomegranates, one moon. Start from the left.")],
+ [tr("درب البحّار","Homeward bound"),tr("دلّ البحّار على طريق العودة. المس مركبه أولًا ثم الضوء الذي يرشده إلى الميناء.","Help the sailor get home. Touch his boat, then the light that guides him to port."),['boat','tower'],tr("تأمّل القارب والمنارة خلف النافذة.","Look through the window for the boat and lighthouse.")],
+ [tr("نجمة من ذهب","A golden star"),tr("قالت جدّتك «أودعتُ رسالتي عند نجمة لا تسكن السماء». أين خبّأتها؟","Grandma said “I left my letter with a star that lives far from the sky.” Where is it?"),['chest'],tr("تأمّل النجمة على غطاء الصندوق.","Look at the star on the chest.")]
 ]
 let step=0,index=0,saved=0,context
 function read(k,f){try{return localStorage.getItem('pj3.'+k)??f}catch{return f}}
@@ -23,9 +25,6 @@ function save(k,v){try{localStorage.setItem('pj3.'+k,v)}catch{}}
 saved=Number(read('step',0))
 if(!Number.isInteger(saved)||saved<0||saved>7)saved=0
 volume.value=read('volume',35)
-size.value=read('size',1)
-function scale(){document.body.style.setProperty('--scale',size.value)}
-scale()
 function sound(note=660){
  if(!Number(volume.value)||!window.AudioContext)return
  context??=new AudioContext()
@@ -36,9 +35,6 @@ function sound(note=660){
  o.connect(g).connect(context.destination)
  o.start();o.stop(t+.5)
 }
-$('#settings').onclick=()=>$('dialog').showModal()
-size.onchange=()=>{scale();save('size',size.value)}
-volume.onchange=()=>{save('volume',volume.value);sound()}
 const digits=document.createElement('div')
 digits.id='digits'
 action.before(digits)
@@ -51,53 +47,54 @@ function solved(){
  picture.replaceChildren()
  digits.hidden=true
  bar.value=step
- const lines=['','المفتاح بين يديك. حان وقت فتح باب بيت الجدّة.','دقّت الساعة، وتذكّرتَ كيف كانت جدّتك تبدأ أمسياتها.','بين الصفحات ورقة صغيرة عليها رسم لثلاث خانات.','استدارت تروس القفل وظهر رسم لقارب صغير.','عبر القارب الميناء، وتلألأ الذهب في الغرفة.','انفتح الصندوق. في داخله رسالة مطويّة بخطّ جدّتك.']
- $('h1').textContent=['','وجدت المفتاح','ساعة الجدّة','ورقة بين الكتب','الشفرة صحيحة','وصل البحّار','رسالة لك'][step]
+ const lines=['',tr("المفتاح بين يديك. حان وقت فتح باب بيت الجدّة.","You have the key. Time to open Grandma’s door."),tr("دقّت الساعة، وتذكّرتَ كيف كانت جدّتك تبدأ أمسياتها.","The clock chimed. You remember how Grandma spent her evenings."),tr("بين الصفحات ورقة صغيرة عليها رسم لثلاث خانات.","A slip of paper between the pages shows three empty boxes."),tr("استدارت تروس القفل وظهر رسم لقارب صغير.","The lock clicked and revealed a tiny drawing of a boat."),tr("عبر القارب الميناء، وتلألأ الذهب في الغرفة.","The boat reached the harbor. Something golden glimmered in the room."),tr("انفتح الصندوق. في داخله رسالة مطويّة بخطّ جدّتك.","Inside the chest is a folded letter in Grandma’s handwriting.")]
+ $('h1').textContent=['',tr("وجدت المفتاح","Key found"),tr("ساعة الجدّة","Grandma’s clock"),tr("ورقة بين الكتب","A hidden note"),tr("الشفرة صحيحة","Code accepted"),tr("وصل البحّار","Safe in port"),tr("رسالة لك","A letter for you")][step]
  copy.textContent=lines[step]
- action.textContent=step===1?'افتح الباب':step===6?'اقرأ الرسالة':'تابع الرحلة'
+ action.textContent=step===1?tr("افتح الباب","Open the door"):step===6?tr("اقرأ الرسالة","Read the letter"):tr("تابع الرحلة","Continue")
  action.onclick=()=>show(saved)
 }
 function pick(id){
+ if(haptic.checked)navigator.vibrate?.(18)
  const order=puzzles[step][2]
  if(order[index]!==id){
-  copy.textContent='جرّب شيئًا آخر. '+puzzles[step][1]
+  copy.textContent=tr("جرّب شيئًا آخر. ","Try again. ")+puzzles[step][1]
   return
  }
  if(++index===order.length)return solved()
  sound(520+index*100)
- copy.textContent=step===5?'الآن ابحث عن الضوء الذي يرشد القارب.':index===1?'أضأتَ الغرفة. أين القهوة؟':'والآن، أين تقرأ جدّتك حكاياتها؟'
+ copy.textContent=step===5?tr("الآن ابحث عن الضوء الذي يرشد القارب.","Now find the light guiding the boat."):index===1?tr("أضأتَ الغرفة. أين القهوة؟","The room is lit. Where’s the coffee?"):tr("والآن، أين تقرأ جدّتك حكاياتها؟","Where does Grandma find her stories?")
  if($('.hint'))highlight()
 }
 function show(n){
  step=n;index=0
  const play=n>0&&n<7
  picture.classList.toggle('room',n>=2)
- picture.setAttribute('aria-label',n>=2?'غرفة الجدّة':'مكتب الرحّال')
+ picture.setAttribute('aria-label',n>=2?tr("غرفة الجدّة","Grandma’s room"):tr("مكتب الرحّال","The traveler’s desk"))
  picture.replaceChildren();digits.replaceChildren()
  digits.hidden=n!==4
  $('section').classList.toggle('play',play)
  back.hidden=!n
  bar.hidden=!play
  bar.value=Math.max(0,n-1)
- bar.setAttribute('aria-label','المراحل المكتملة')
- $('#label').textContent=play?'بيت الجدّة  ✦  '+arabic(n)+' من ٦':n?'اكتمل الفصل الأول':'الفصل الأول'
- $('h1').textContent=play?puzzles[n][0]:n?'يا صغيري':'رحلة الألغاز'
- copy.textContent=play?puzzles[n][1]:n?'«تركتُ لك مفتاح البيت كي تعرف أن لك هنا مكانًا، مهما طالت رحلتك. والفنجان الثاني لك دائمًا.» — جدّتك':'في آخر الطريق، ما زال ضوء بيت الجدّة مشتعلًا.'
+ bar.setAttribute('aria-label',tr("المراحل المكتملة","Stages completed"))
+ $('#label').textContent=play?tr("بيت الجدّة  ✦  ","Grandma’s house  ✦  ")+arabic(n)+tr(" من 6"," of 6"):n?tr("اكتمل الفصل الأول","Chapter complete"):tr("الفصل الأول","Chapter one")
+ $('h1').textContent=play?puzzles[n][0]:n?tr("يا صغيري","My dear child"):tr("رحلة الألغاز","Puzzle Journey")
+ copy.textContent=play?puzzles[n][1]:n?tr("«تركتُ لك مفتاح البيت كي تعرف أن لك هنا مكانًا، مهما طالت رحلتك. والفنجان الثاني لك دائمًا.» — جدّتك","“I left you the key so you’d know there’s always a place for you here, however far you travel. The second cup is always yours.” — Grandma"):tr("في آخر الطريق، ما زال ضوء بيت الجدّة مشتعلًا.","At the end of the road, a light still shines in Grandma’s window.")
  $('section').scrollTop=0
  if(!play){
-  action.textContent=n?'أعد الرحلة':saved===7?'اقرأ الرسالة':saved?'تابع الرحلة':'اكتشف الفصل'
-  action.onclick=()=>{sound();if(n){saved=0;save('step',0)}show(saved||1)}
+  action.textContent=n?tr("أعد الرحلة","Play again"):saved===7?tr("اقرأ الرسالة","Read the letter"):saved?tr("تابع الرحلة","Continue"):tr("اكتشف الفصل","Explore chapter")
+  action.onclick=()=>{sound();if(n)return replay();show(saved||1)}
   return
  }
  if(n===4){
   const values=[0,0,0]
   values.forEach((_,i)=>{
    const b=document.createElement('button')
-   function update(){b.textContent=arabic(values[i]);b.setAttribute('aria-label',['الفناجين','الرمّان','الأقمار'][i]+' '+b.textContent)}
+   function update(){b.textContent=arabic(values[i]);b.setAttribute('aria-label',[tr("الفناجين","Cups"),tr("الرمّان","Pomegranates"),tr("الأقمار","Moons")][i]+' '+b.textContent)}
    update();digits.append(b)
    b.onclick=()=>{values[i]=(values[i]+1)%10;update();sound(390+values[i]*30)}
   })
-  action.textContent='جرّب الشفرة'
+  action.textContent=tr("جرّب الشفرة","Try code")
   action.onclick=()=>{
    if(values.join('')==='231')solved()
    else copy.textContent=puzzles[4][3]
@@ -112,16 +109,16 @@ function show(n){
   b.onclick=()=>pick(id)
   picture.append(b)
  }
- action.textContent='أحتاج تلميحًا'
+ action.textContent=tr("أحتاج تلميحًا","Show hint")
  action.onclick=()=>{
   if($('.hint')){
    $('.hint').classList.remove('hint')
-   action.textContent='أحتاج تلميحًا';copy.textContent=puzzles[n][1]
+   action.textContent=tr("أحتاج تلميحًا","Show hint");copy.textContent=puzzles[n][1]
   }else{
-   highlight();copy.textContent=puzzles[n][3];action.textContent='أخفِ التلميح'
+   highlight();copy.textContent=puzzles[n][3];action.textContent=tr("أخفِ التلميح","Hide hint")
   }
  }
 }
 back.onclick=()=>show(0)
-document.onkeydown=e=>{if(e.key==='Escape'&&!$('dialog').open)show(0)}
+document.onkeydown=e=>{if(e.key==='Escape'&&!$('dialog[open]'))show(0)}
 show(0)
