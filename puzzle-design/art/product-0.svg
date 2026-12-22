@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="288" viewBox="0 0 512 288">
+ <defs><linearGradient id="light" x2=".2" y2="1"><stop stop-color="#fff4cd"/><stop offset="1" stop-color="#eda544"/></linearGradient>
+ <radialGradient id="night"><stop stop-color="#467390"/><stop offset="1" stop-color="#0b1936"/></radialGradient>
+ <path id="spark" d="M0-14 3-3 12 0 3 3 0 14-3 3-12 0-3-3Z" fill="#ffedbf"/></defs><rect width="512" height="288" rx="24" fill="url(#night)"/><rect x="9" y="9" width="494" height="270" rx="18" fill="none" stroke="#ddaa69"/><use href="#spark" x="67" y="55"/><use href="#spark" x="180" y="47"/><use href="#spark" x="331" y="220"/><use href="#spark" x="395" y="70"/><use href="#spark" x="445" y="203"/><use href="#spark" x="88" y="219"/><circle cx="256" cy="144" r="121" stroke="#ffda96" stroke-dasharray="3 9" stroke-width="4" fill="none"/><g transform="translate(47 98) scale(3.8333333333333335)" fill="#233a53" stroke="url(#light)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="10" />
+  <path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z" />
+</g><g transform="translate(166 54) scale(7.5)" fill="#233a53" stroke="url(#light)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" />
+  <path d="M15 5.764v15" />
+  <path d="M9 3.236v15" />
+</g><g transform="translate(373 98) scale(3.8333333333333335)" fill="#233a53" stroke="url(#light)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" />
+  <circle cx="16.5" cy="7.5" r=".5" fill="currentColor" />
+</g></svg>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+ <defs><linearGradient id="light" x2=".2" y2="1"><stop stop-color="#fff4cd"/><stop offset="1" stop-color="#eda544"/></linearGradient>
+ <radialGradient id="night"><stop stop-color="#467390"/><stop offset="1" stop-color="#0b1936"/></radialGradient>
+ <path id="spark" d="M0-14 3-3 12 0 3 3 0 14-3 3-12 0-3-3Z" fill="#ffedbf"/></defs><circle cx="100" cy="100" r="93" fill="url(#night)" stroke="#85d7cb" stroke-width="5"/>
+ <circle cx="100" cy="100" r="82" fill="none" stroke="#85d7cb" stroke-dasharray="2 5"/>
+ <use href="#spark" x="44" y="60"/><use href="#spark" x="153" y="142"/><g transform="translate(48 48) scale(4.333333333333333)" fill="#233a53" stroke="url(#light)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><rect x="2" y="5" width="20" height="14" rx="2" />
+</g></svg>

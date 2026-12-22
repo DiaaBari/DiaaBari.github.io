@@ -1,7 +1,7 @@
 <!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>رحلة الألغاز · دليل التصميم</title>
-<link rel="stylesheet" href="panel.css?v=4">
+<link rel="stylesheet" href="panel.css?v=5">
 <style>
 *{box-sizing:border-box}body{margin:0;background:#08132a;color:#fff4db;font:700 18px/1.5 T,sans-serif}
 main{width:min(1100px,92%);margin:32px auto}a{color:#ffda8e}
@@ -19,7 +19,27 @@ button{font:inherit;color:inherit;min-width:44px;min-height:44px}
 .line{border-bottom:1px solid #cc995b55;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:10px}
 </style>
 <main>
-<article><a href="./?v=4">العودة إلى الرحلة ←</a><h1>دليل التصميم</h1>بيت الجدّة · الفصل الأول</article>
+<article><a href="./?v=5">العودة إلى الرحلة ←</a><h1>دليل التصميم</h1>بيت الجدّة · الفصل الأول</article>
+<h2>الهوية المقترحة</h2>
+<img src="feature.png" alt="مقترح صورة العرض" style="width:100%;border-radius:16px">
+<div class="grid">
+<figure><img src="icon.png" width="74" alt=""><h3>رحلة الألغاز</h3><b>Puzzle Journey</b></figure>
+<figure style="background:#fff2d7;color:#112341"><img src="icon.png" width="74" alt=""><h3>رحلة الألغاز</h3><b>Puzzle Journey</b></figure>
+</div>
+<h2>إيماءات التلميح</h2><div id="gestures" class="grid"></div>
+<h2>حالات الرسائل</h2><div id="messages" class="grid"></div>
+<script>
+for(const [group,items] of [
+ ['gestures',['نقر|●','سحب|⟶','تدوير|↻','تمرير|⇈','ضغط مطوّل|◴','رسم|┄┄','قلب|⇄','قرص|→ ←','انتقال|↪']],
+ ['messages',['لا اتصال|wifi-off','تحديث مطلوب|refresh-cw','نجاح|circle-check','فشل|circle-x']]
+]){
+ for(const item of items){
+ const [name,key]=item.split('|')
+ const glyph=id=>'<svg fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><use href="icons.svg#'+id+'"/></svg>'
+ document.getElementById(group).insertAdjacentHTML('beforeend','<figure>'+(group==='messages'?glyph(key):glyph('pointer')+' <b dir="ltr">'+key+'</b> '+(name==='قرص'?glyph('pointer'):''))+'<br>'+name+'</figure>')
+ }
+}
+</script>
 <h2>ألوان المشهد الليلي</h2><div class="grid" id="night"></div>
 <h2>الألوان المرجعية · ج.2</h2><div class="grid" id="palette"></div>
 <h2>الأزرار · عادي، مضغوط، معطّل</h2><div id="states"></div>

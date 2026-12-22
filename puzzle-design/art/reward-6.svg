@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+ <defs><linearGradient id="light" x2=".2" y2="1"><stop stop-color="#fff4cd"/><stop offset="1" stop-color="#eda544"/></linearGradient>
+ <radialGradient id="night"><stop stop-color="#467390"/><stop offset="1" stop-color="#0b1936"/></radialGradient>
+ <path id="spark" d="M0-14 3-3 12 0 3 3 0 14-3 3-12 0-3-3Z" fill="#ffedbf"/></defs><circle cx="100" cy="100" r="93" fill="url(#night)" stroke="#dfa64d" stroke-width="5"/>
+ <circle cx="100" cy="100" r="82" fill="none" stroke="#dfa64d" stroke-dasharray="2 5"/>
+ <use href="#spark" x="44" y="60"/><use href="#spark" x="153" y="142"/><g transform="translate(48 48) scale(4.333333333333333)" fill="#233a53" stroke="url(#light)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44" />
+  <path d="m13.56 11.747 4.332-.924" />
+  <path d="m16 21-3.105-6.21" />
+  <path d="M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z" />
+  <path d="m6.158 8.633 1.114 4.456" />
+  <path d="m8 21 3.105-6.21" />
+  <circle cx="12" cy="13" r="2" />
+</g></svg>

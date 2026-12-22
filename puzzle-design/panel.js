@@ -22,7 +22,7 @@ function message(title,text,confirm,fn){
  notice.showModal()
 }
 function replay(){
- message(tr('إعادة الرحلة؟','Play again?'),tr('ستعود إلى لغز المفتاح ويبدأ تقدّمك من جديد.','This resets your progress to the first puzzle.'),tr('ابدأ من جديد','Restart'),()=>{saved=0;save('step',0);show(1)})
+ message(tr('إعادة الرحلة؟','Play again?'),tr('ستعود إلى لغز المفتاح ويبدأ تقدّمك من جديد.','This resets your progress to the first puzzle.'),tr('ابدأ من جديد','Restart'),()=>{for(let n=1;n<=6;n++)save('hint'+n,0);save('seen',0);saved=0;save('step',0);show(1)})
 }
 function row(name){
  const r=add(rows,'label')
@@ -103,7 +103,7 @@ link(tr('سياسة الخصوصية','Privacy policy'),()=>message(tr('خصوص
 link(tr('تواصل معنا','Contact us'),()=>message(tr('تواصل معنا','Contact us'),tr('لم يُحدَّد بريد الدعم بعد.','No support address is configured yet.')))
 const guide=add(rows,'a',tr('دليل الألوان والمكوّنات ↗','Design reference ↗'))
 guide.href='guide.html';guide.target='_blank';guide.rel='noopener'
-add(rows,'small',tr('نسخة تجريبية 4','Preview 4'))
+add(rows,'small',tr('نسخة تجريبية 5','Preview 5'))
 const uid=read('uid',crypto.randomUUID?.()||'')
 if(uid){
  save('uid',uid)

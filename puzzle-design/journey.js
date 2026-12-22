@@ -45,6 +45,7 @@ function solved(){
  saved=step+1;save('step',saved)
  sound(880)
  picture.replaceChildren()
+ window.chapterSolved?.()
  digits.hidden=true
  bar.value=step
  const lines=['',tr("المفتاح بين يديك. حان وقت فتح باب بيت الجدّة.","You have the key. Time to open Grandma’s door."),tr("دقّت الساعة، وتذكّرتَ كيف كانت جدّتك تبدأ أمسياتها.","The clock chimed. You remember how Grandma spent her evenings."),tr("بين الصفحات ورقة صغيرة عليها رسم لثلاث خانات.","A slip of paper between the pages shows three empty boxes."),tr("استدارت تروس القفل وظهر رسم لقارب صغير.","The lock clicked and revealed a tiny drawing of a boat."),tr("عبر القارب الميناء، وتلألأ الذهب في الغرفة.","The boat reached the harbor. Something golden glimmered in the room."),tr("انفتح الصندوق. في داخله رسالة مطويّة بخطّ جدّتك.","Inside the chest is a folded letter in Grandma’s handwriting.")]
@@ -60,12 +61,14 @@ function pick(id){
   copy.textContent=tr("جرّب شيئًا آخر. ","Try again. ")+puzzles[step][1]
   return
  }
+ window.recordMove?.()
  if(++index===order.length)return solved()
  sound(520+index*100)
  copy.textContent=step===5?tr("الآن ابحث عن الضوء الذي يرشد القارب.","Now find the light guiding the boat."):index===1?tr("أضأتَ الغرفة. أين القهوة؟","The room is lit. Where’s the coffee?"):tr("والآن، أين تقرأ جدّتك حكاياتها؟","Where does Grandma find her stories?")
  if($('.hint'))highlight()
 }
 function show(n){
+ window.chapterFrame?.(n)
  step=n;index=0
  const play=n>0&&n<7
  picture.classList.toggle('room',n>=2)
@@ -88,11 +91,12 @@ function show(n){
  }
  if(n===4){
   const values=[0,0,0]
+  digits.restore=nums=>{nums.forEach((v,i)=>{values[i]=v;digits.children[i].refresh()})}
   values.forEach((_,i)=>{
    const b=document.createElement('button')
    function update(){b.textContent=arabic(values[i]);b.setAttribute('aria-label',[tr("الفناجين","Cups"),tr("الرمّان","Pomegranates"),tr("الأقمار","Moons")][i]+' '+b.textContent)}
-   update();digits.append(b)
-   b.onclick=()=>{values[i]=(values[i]+1)%10;update();sound(390+values[i]*30)}
+   b.refresh=update;update();digits.append(b)
+   b.onclick=()=>{window.recordMove?.();values[i]=(values[i]+1)%10;update();sound(390+values[i]*30)}
   })
   action.textContent=tr("جرّب الشفرة","Try code")
   action.onclick=()=>{
