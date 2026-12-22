@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>نينجا بول · دفتر الرسوم</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--cream:#fff3da;--gold:#f7cb78;--muted:#b2c4bb}
+body{margin:0;color:var(--cream);background:radial-gradient(ellipse at 90% -20%,#224039,transparent 70%),#0c191a;min-height:100vh;font:18px/1.55 Tajawal,Tahoma,sans-serif}
+main{max-width:1390px;padding:0 4% 40px;margin:auto}
+button{cursor:pointer;font:inherit;font-weight:700;color:inherit;border:0;background:none;border-radius:10px;padding:8px 14px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:hover{background:#ffffff12}
+header,.line,nav,.actions,.slides{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid #ffffff26;justify-content:space-between;padding:18px 0}
+.brand{display:flex;align-items:center;gap:12px;font:32px Lalezar,Tahoma,sans-serif}
+.brand img{width:50px;height:50px}
+nav{gap:5px;font-size:16px}
+nav [aria-pressed=true],.listen [aria-pressed=true]{color:#1d291f;background:var(--gold)}
+.line{justify-content:space-between;margin:22px 0 14px}
+h1{font:clamp(28px,3.7vw,48px)/1.15 Lalezar,Tahoma,sans-serif;margin:3px 0}
+small{color:var(--gold);font-size:15px;font-weight:bold}
+.actions button,.slides button,.listen button{border:1px solid #ffffff32}
+.actions button{display:flex;gap:6px;align-items:center;font-size:15px}
+.actions svg{height:20px;width:20px}
+figure{margin:0}
+#picture{display:block;width:100%;max-height:77vh;object-fit:contain;border-radius:16px;cursor:zoom-in}
+#stage{position:relative;overflow:hidden;border-radius:16px;background:#071113;box-shadow:0 15px 32px #03070650}
+#stage.busy{min-height:240px;display:grid;place-items:center}
+.busy #picture{opacity:.32}
+#notice{position:absolute;inset:0;display:grid;place-content:center;background:#07111388}
+.slides{margin-top:20px;gap:8px}
+.slides button{font-size:16px;flex:auto;padding:10px}
+.slides [aria-pressed=true]{background:var(--cream);color:#342313}
+p{margin:14px 0;color:var(--muted)}
+.listen,.approved{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.listen button{text-align:right;padding:18px}
+.listen button:before{content:"◀";margin-left:12px;color:#88d7b2}
+.listen [aria-pressed=true]:before{content:"■";color:#633e1d}
+.approved button{display:grid;justify-items:center;align-content:space-between;gap:14px;padding:20px;background:radial-gradient(#fffbef,#f6dfbb);color:#382519}
+.approved img{height:148px;width:100%;max-width:170px;object-fit:contain;filter:drop-shadow(0 6px 3px #66300530)}
+dialog{padding:0;border:0;background:#071113;max-width:none;max-height:none;width:100%;height:100%;overflow:hidden}
+dialog[open]{display:grid;grid-template:100% / 100%;place-items:center}
+#scroll{width:100%;height:100%;min-height:0;min-width:0;display:flex;overflow:auto;direction:ltr}
+#full{margin:auto;max-width:100%;max-height:100%;object-fit:contain;cursor:zoom-in}
+#scroll.zoom #full{max-height:none;max-width:none;min-width:140vw;cursor:zoom-out;flex:none}
+#tools{position:absolute;top:16px;right:16px;display:flex;gap:10px}
+#tools button{background:#091919e8;border:1px solid #fff7}
+footer{margin-top:32px;font-size:14px;color:var(--muted);border-top:1px solid #ffffff20;padding-top:14px}
+[hidden]{display:none!important}
+@media(max-width:740px){
+header{padding:12px 0;gap:10px}
+.brand{font-size:26px}.brand img{width:40px;height:40px}
+nav{width:100%;display:flex;flex-wrap:wrap;gap:3px}
+nav button{font-size:13px;flex:auto;padding:7px 3px}
+.line{margin:18px 0 12px}
+.actions{gap:4px}.actions button{padding:6px;font-size:13px}
+#picture{max-height:none;border-radius:9px}#stage{border-radius:9px}
+.slides{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
+.slides button{font-size:14px;padding:9px 2px}.listen,.approved{grid-template-columns:1fr 1fr;gap:8px}
+.approved button{padding:16px 6px}.approved img{height:108px;max-width:120px}
+p{font-size:16px}.listen button{padding:12px 5px;font-size:15px}
+}
+</style>
+<main>
+<header><div class="brand"><img id="brand" alt="">نينجا بول</div><nav aria-label="أقسام الدفتر"></nav></header>
+<div class="line"><div><small id="info">المواصفة ١٧</small><h1 id="title">دفتر الرسوم</h1></div>
+<div class="actions" hidden><button id="expand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9V3H9M15 3H21V9M3 15V21H9M21 15V21H15"/></svg>تكبير</button><button id="save">حفظ الرسم ↓</button></div></div>
+<figure hidden><div id="stage"><img id="picture" alt=""><div id="notice" role="status">جارٍ تحميل الرسم…</div></div>
+<div class="slides"></div></figure>
+<div id="other"></div>
+<p id="caption" aria-live="polite">جارٍ فتح دفتر الرسوم…</p>
+<footer>مراجعة التصميم · الرسوم الجديدة للمراجعة، والشخصيات مؤجّلة.</footer>
+</main>
+<dialog><div id="scroll"><img id="full" alt=""></div><div id="tools"><button id="close">إغلاق ×</button><button id="zoom">تكبير +</button></div></dialog>
+<script>
+const assets={"village":["art-0.bin?v=0d02f2db65","image/png"],"forest":["art-1.bin?v=eac77391c7","image/png"],"school":["art-2.bin?v=64b5dc00f0","image/png"],"training":["art-3.bin?v=a400e7ab35","image/png"],"mill":["art-4.bin?v=c877dc3dc1","image/png"],"arena":["art-5.bin?v=c93486f5c8","image/png"],"sakura":["art-6.bin?v=08f30294d0","image/png"],"terrain":["art-7.bin?v=b9976c61d8","image/png"],"props":["art-8.bin?v=f981e240fa","image/png"],"hazards":["art-9.bin?v=4117febafe","image/png"],"ui":["art-10.bin?v=d038f33365","image/png"],"shop":["art-11.bin?v=964c899b8f","image/png"],"result":["art-12.bin?v=32030ad11d","image/png"],"seal":["art-13.bin?v=439c96b2cc","image/png"],"record_flag":["art-14.bin?v=3fedac4c7a","image/png"],"coin":["art-15.bin?v=fd4586e292","image/png"],"heart":["art-16.bin?v=6d287f70bd","image/png"],"swing":["art-17.bin?v=f94a5566e4","image/png"],"breakable":["art-18.bin?v=bf8d6fd15d","image/png"],"stakes":["art-19.bin?v=7b95503ea8","image/png"],"jump-sound":["art-20.bin?v=b3de588605","audio/mpeg"],"land-sound":["art-21.bin?v=0533fc59b3","audio/mpeg"],"stomp-sound":["art-22.bin?v=c1a9de1d82","audio/mpeg"],"harm_enemy_side-sound":["art-23.bin?v=b6a46bf596","audio/mpeg"],"harm_enemy_top-sound":["art-24.bin?v=13da9771a3","audio/mpeg"],"harm_hazard-sound":["art-25.bin?v=805917702f","audio/mpeg"],"harm_projectile-sound":["art-26.bin?v=69b4d3fcb8","audio/mpeg"],"harm_pit-sound":["art-27.bin?v=a4bc6d1213","audio/mpeg"],"coin-sound":["art-28.bin?v=080eb452c3","audio/mpeg"],"gem-sound":["art-29.bin?v=441f89db78","audio/mpeg"],"warn-sound":["art-30.bin?v=2cee5e45dc","audio/mpeg"],"revive-sound":["art-31.bin?v=f39e8fb996","audio/mpeg"],"button-sound":["art-32.bin?v=b872e19f41","audio/mpeg"],"roll_hit-sound":["art-33.bin?v=b5109b5fb7","audio/mpeg"],"break-sound":["art-34.bin?v=d0401d3d81","audio/mpeg"],"gate_open-sound":["art-35.bin?v=b89497e3aa","audio/mpeg"],"rival_hit-sound":["art-36.bin?v=e710bacb0e","audio/mpeg"],"Tajawal-Bold":["art-37.bin?v=dc86406d55","font/ttf"],"Tajawal-Regular":["art-38.bin?v=1e16abf915","font/ttf"],"Lalezar-Regular":["art-39.bin?v=72d69fc5be","font/ttf"]};
+const $=s=>document.querySelector(s);
+let secret,version=0,audio,active;
+const cache=new Map();
+function get(id){
+ if(cache.has(id))return cache.get(id);
+ const promise=(async()=>{
+  const [file,type]=assets[id];
+  const res=await fetch(file);if(!res.ok)throw Error('HTTP '+res.status);
+  const bytes=new Uint8Array(await res.arrayBuffer());
+  const data=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.subarray(0,12)},secret,bytes.subarray(12));
+  return URL.createObjectURL(new Blob([data],{type}));
+ })().catch(e=>{cache.delete(id);throw e});
+ cache.set(id,promise);
+ return promise;
+}
+const chapters=[
+ ['المشاهد',[['village','جسر القرية'],['forest','أطراف الغابة'],['school','بوابة المدرسة'],['training','ميدان التدريب'],['mill','درب الطاحونة'],['arena','الساحة ليلاً'],['sakura','حديقة الساكورا']]],
+ ['الأرض والزينة',[['terrain','الأرض والجسور'],['hazards','عوائق الخيزران'],['props','زينة الطريق']]],
+ ['الواجهة',[['ui','واجهة اللعب'],['shop','أيقونات المتجر'],['result','إطار النتيجة']]],
+ ['اختياراتك',[]],['الصوت',[]]
+];
+const approved={record_flag:'الراية الوسطى',seal:'ختم العنقاء',heart:'قلب اللهب',coin:'عملة النجمة',stakes:'وتد الخيزران',swing:'الكرة المعلّقة',breakable:'الصندوق'};
+const sounds={jump:'قفز',land:'هبوط',stomp:'دهس',roll_hit:'دحرجة',break:'كسر الصندوق',gate_open:'فتح البوابة',rival_hit:'ضربة المنافس',harm_enemy_side:'إصابة جانبية',harm_enemy_top:'إصابة علوية',harm_hazard:'خطر',harm_projectile:'مقذوف',harm_pit:'سقوط',coin:'عملة',gem:'جوهرة',warn:'تنبيه',revive:'إحياء',button:'زر'};
+function button(parent,title,fn){
+ const b=document.createElement('button');b.textContent=title;b.onclick=fn;parent.append(b);return b;
+}
+function mark(container,i){[...container.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))}
+function enlarge(url,label){
+ $('#full').src=url;$('#full').alt=label;$('#scroll').className='';$('#zoom').textContent='تكبير +';
+ $('dialog').showModal();
+}
+$('#close').onclick=()=>$('dialog').close();
+$('#full').onclick=$('#zoom').onclick=()=>{
+ const pane=$('#scroll'),on=pane.classList.toggle('zoom');
+ $('#zoom').textContent=on?'تصغير −':'تكبير +';
+ pane.scrollTo((pane.scrollWidth-pane.clientWidth)/2,(pane.scrollHeight-pane.clientHeight)/2);
+};
+function save(url,id){const a=document.createElement('a');a.href=url;a.download='NinjaBall-'+id+'.png';a.click()}
+function stop(){if(audio)audio.pause();if(active)active.setAttribute('aria-pressed','false');active=null}
+function select(c,n=0){
+ const turn=++version;stop();
+ const [name,items]=chapters[c],isArt=items.length>0;
+ mark($('nav'),c);
+ const other=$('#other');other.replaceChildren();other.className='';
+ $('#caption').textContent='';
+ $('figure').hidden=$('.actions').hidden=!isArt;
+ $('#title').textContent=name;
+ $('#info').textContent='المواصفة ١٧';
+ const url=new URL(location.href);url.searchParams.set('art',items[n]?.[0]||(c===3?'saved':'audio'));history.replaceState(null,'',url);
+ if(isArt){
+   const [id,title]=items[n];
+   const slides=$('.slides');slides.replaceChildren();
+   items.forEach(([key,t],j)=>button(slides,t,()=>select(c,j)));mark(slides,n);
+   $('#title').textContent=title;
+   $('#info').textContent=name+'  ·  '+(n+1)+' من '+items.length;
+   const image=$('#picture'),note=$('#notice');
+   $('#stage').classList.add('busy');note.hidden=false;note.textContent='جارٍ تحميل الرسم…';
+   $('#save').disabled=$('#expand').disabled=true;image.onclick=null;
+   get(id).then(async src=>{
+    if(turn!==version)return;
+    image.src=src;image.alt=title;await image.decode();if(turn!==version)return;
+    note.hidden=true;$('#stage').classList.remove('busy');
+    $('#save').disabled=$('#expand').disabled=false;
+    $('#expand').onclick=image.onclick=()=>enlarge(src,title);$('#save').onclick=()=>save(src,id);
+    $('#caption').textContent='اضغط على الرسم لفتحه بالحجم الكامل. يمكنك حفظ نسخة بدقّة '+image.naturalWidth+' × '+image.naturalHeight+' بكسل.';
+   }).catch(()=>{if(turn===version)note.textContent='تعذّر تحميل اللوحة. اضغط اسمها للمحاولة مجدداً.'});
+ }else if(c===3){
+   other.className='approved';
+   $('#caption').textContent='هذه الرسومات من ملفات المشروع التي طابقت اختياراتك السابقة.';
+   for(const [key,label] of Object.entries(approved)){
+    const b=button(other,label,()=>{}),img=new Image();img.alt='';b.prepend(img);
+    get(key).then(src=>{img.src=src;b.onclick=()=>enlarge(src,label)});
+   }
+ }else{
+   other.className='listen';$('#caption').textContent='١٧ مؤثراً من مكتبة Kenney · CC0';
+   for(const [key,label] of Object.entries(sounds)){
+    const b=button(other,label,async()=>{
+     const same=active===b;stop();if(same)return;
+     active=b;b.setAttribute('aria-pressed','true');
+     try{const src=await get(key+'-sound');if(active!==b)return;
+     audio=new Audio(src);audio.volume=.6;audio.onended=()=>{if(active===b)stop()};await audio.play()}
+     catch{if(active===b){stop();$('#caption').textContent='تعذّر تشغيل الصوت'}}
+    });
+   }
+ }
+}
+(async()=>{
+ try{
+  const hex=location.hash.slice(1);if(!/^[0-9a-f]{64}$/.test(hex))throw Error();
+  secret=await crypto.subtle.importKey('raw',Uint8Array.from(hex.match(/../g),pair=>parseInt(pair,16)),'AES-GCM',false,['decrypt']);
+  $('#brand').src=await get('seal');
+  const id=new URLSearchParams(location.search).get('art');
+  let initial=[id==='saved'?3:id==='audio'?4:0,0];
+  chapters.forEach(([name,items],i)=>{
+   button($('nav'),name,()=>select(i));
+   const j=items.findIndex(([key])=>key===id);if(j>=0)initial=[i,j];
+  });
+  select(...initial);
+  for(const [font,family,weight] of [['Tajawal-Regular','Tajawal','400'],['Tajawal-Bold','Tajawal','700'],['Lalezar-Regular','Lalezar','400']]){
+   const face=new FontFace(family,'url('+await get(font)+')',{weight});document.fonts.add(await face.load());
+  }
+ }catch{if(!$('nav').children.length)$('#caption').textContent='افتح رابط المراجعة كاملاً مع المفتاح.'}
+})();
+</script></html>
