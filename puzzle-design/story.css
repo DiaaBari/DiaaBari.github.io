@@ -1,0 +1,185 @@
+#prologue {
+  font-size: 0.92em;
+  margin-top: 1vh;
+}
+#prologue svg {
+  width: 20px;
+}
+main:not(:has(figure[data-stage="0"])) #prologue {
+  display: none;
+}
+.tale {
+  width: min(1120px, 96vw);
+  max-width: 96vw;
+  background: #071328;
+  overflow: hidden;
+}
+.tale[open] {
+  display: grid;
+  grid-template-columns: 56% 44%;
+  direction: ltr;
+}
+.tale::backdrop {
+  background: #030b1bec;
+}
+.illustration {
+  position: relative;
+  min-height: min(61vh, 565px);
+  background-size: cover;
+  background-position: 25% center;
+  isolation: isolate;
+  overflow: hidden;
+}
+.illustration:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 68%, #071328);
+  pointer-events: none;
+}
+.illustration .actor {
+  position: absolute;
+  bottom: 0;
+  left: 9%;
+  height: 94%;
+  max-width: 85%;
+  object-fit: contain;
+  object-position: bottom;
+  filter: drop-shadow(0 6px 10px #140c19aa);
+}
+.illustration .portrait {
+  left: 0;
+  height: 82%;
+}
+.illustration .guide {
+  height: 55%;
+  bottom: 6%;
+  left: 19%;
+}
+.illustration .flight {
+  height: 69%;
+  bottom: 18%;
+  left: 20%;
+}
+.story-copy {
+  align-self: center;
+  padding: 55px 9% 30px 3%;
+  font-size: clamp(16px, 1.5vw, 24px);
+  text-align: start;
+  max-height: 93dvh;
+  overflow: auto;
+}
+html[dir="rtl"] .story-copy {
+  direction: rtl;
+}
+.story-copy p {
+  font-weight: 400;
+  padding: 0;
+  margin: 1.1em 0;
+  max-width: none;
+}
+.story-copy h2 {
+  line-height: 1.28;
+  font-size: 1.85em;
+}
+.eyebrow {
+  font-size: 0.88em;
+  letter-spacing: 0.02em;
+  color: #d2ad75;
+  margin-bottom: 1em;
+}
+.story-actions {
+  display: flex;
+  gap: 10px;
+}
+.story-actions .choice,
+.tale .skip {
+  border: 1px solid #f3ca834f;
+  background: #060e20d9;
+  color: #ffe3ab;
+}
+.story-actions .next {
+  background: linear-gradient(#ffe5a9, #e8ad56);
+  color: #331e13;
+  min-width: 7.5em;
+  border-radius: 30px;
+}
+.tale .skip {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+}
+.solve .actor,
+.tools .actor {
+  height: 40px;
+  width: 40px;
+  object-fit: contain;
+}
+.tools .actor {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 65px;
+  height: 65px;
+  pointer-events: none;
+}
+#page.bubble .actor {
+  width: 120px;
+  height: 120px;
+  object-fit: contain;
+}
+#page .trail .actor {
+  height: 44px;
+  width: 44px;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 50%;
+  background: #294362;
+  border: 2px solid #eac078;
+}
+@media (orientation: portrait) {
+  .tale[open] {
+    grid-template-columns: 100%;
+    grid-template-rows: 38dvh auto;
+    overflow: auto;
+  }
+  .illustration {
+    min-height: 0;
+  }
+  .illustration:after {
+    background: linear-gradient(transparent 85%, #071328);
+  }
+  .story-copy {
+    padding: 12px 7% 24px;
+    max-height: none;
+  }
+  .story-copy p {
+    line-height: 1.5;
+  }
+  .story-copy h2 {
+    font-size: 1.55em;
+  }
+}
+@media (orientation: landscape) and (max-height: 480px) {
+  .story-copy {
+    padding: 22px 6% 14px 0;
+    font-size: 16px;
+  }
+  .story-copy p {
+    margin: 10px 0;
+    line-height: 1.45;
+  }
+  .story-copy h2 {
+    font-size: 1.42em;
+  }
+  .tale .skip {
+    right: auto;
+    left: 8px;
+  }
+  section:has(#prologue) > svg {
+    margin: 0;
+  }
+  #prologue {
+    margin-top: 3px;
+  }
+}

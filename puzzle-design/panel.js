@@ -82,8 +82,7 @@ function resize(v){
 const previous=read('size','1')
 resize(['1.15','1.3'].includes(previous)?'1.25':previous)
 toggle('still',tr('تقليل الحركة','Reduce motion'),matchMedia('(prefers-reduced-motion: reduce)').matches)
-const wave=toggle('wave',tr('تلويح الطائر · قريبًا','Bird wave · coming soon'))
-wave.disabled=true
+const wave=toggle('wave',tr('تنبيه الهدهد','Hoopoe reminder'),true)
 const lang=add(row(tr('اللغة','Language')),'select')
 lang.add(new Option('العربية','ar'));lang.add(new Option('English','en'))
 lang.value=english?'en':'ar'
@@ -103,7 +102,7 @@ link(tr('سياسة الخصوصية','Privacy policy'),()=>message(tr('خصوص
 link(tr('تواصل معنا','Contact us'),()=>message(tr('تواصل معنا','Contact us'),tr('لم يُحدَّد بريد الدعم بعد.','No support address is configured yet.')))
 const guide=add(rows,'a',tr('دليل الألوان والمكوّنات ↗','Design reference ↗'))
 guide.href='guide.html';guide.target='_blank';guide.rel='noopener'
-add(rows,'small',tr('نسخة تجريبية 6','Preview 6'))
+add(rows,'small',tr('نسخة تجريبية 7','Preview 7'))
 const uid=read('uid',crypto.randomUUID?.()||'')
 if(uid){
  save('uid',uid)

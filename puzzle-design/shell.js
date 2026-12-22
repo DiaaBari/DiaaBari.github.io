@@ -153,6 +153,7 @@ function chapterFrame(n) {
   moves.length = 0;
   undo.disabled = true;
   reset.disabled = hintBtn.disabled = false;
+  window.resetReminder?.(n);
   clearHand();
   lastHand = null;
   solveButton.hidden = !play || Number(read("hint" + n, 0)) < 5;
@@ -193,7 +194,7 @@ function hint() {
   save("hint" + step, level + 1);
   if (level < 2) {
     panel(tr("تلميح", "Hint"), "bubble");
-    page.append(icon("feather"));
+    page.append(character(level ? "flight" : "guide"));
     add(page, "p", puzzles[step][level ? 3 : 1]);
     btn(page, tr("فهمت", "Got it"), () => sheet.close());
     if (level) highlight();
@@ -308,7 +309,7 @@ function route() {
     );
     stop.style.top = [45, 12, 40, 15][i] + "%";
     stop.style.right = i * 24 + 1 + "%";
-    if (i === 0) stop.classList.add("current");
+    if (i === 0) {stop.classList.add("current");stop.querySelector("svg").replaceWith(character("portrait"));}
   });
   btn(
     page,
