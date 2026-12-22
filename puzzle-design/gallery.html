@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>رحلة الألغاز | معرض بيت الجدّة</title>
+<link rel="icon" href="icon.png">
+<style>
+@font-face{font-family:T;src:url(tajawal-700.woff2);font-weight:700}
+@font-face{font-family:T;src:url(tajawal-400.woff2);font-weight:400}
+*{box-sizing:border-box}
+body{background:#071123;color:#fff4db;margin:0;font:700 18px T,sans-serif}
+main,header{width:min(1180px,93vw);margin:auto}
+header,nav,a,button,footer{display:flex;align-items:center;gap:12px}
+header,footer{justify-content:space-between;padding-block:16px}
+header img{width:42px;border-radius:12px}
+a,button{min-height:44px;font:inherit;color:#ffda93;text-decoration:none;cursor:pointer;border:none;background:none}
+button:focus-visible,a:focus-visible{outline:3px solid #ffe5ab;outline-offset:3px}
+a:hover,button:hover{color:white}
+.hero{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:1024/500;display:grid;align-items:center;border-radius:24px;background:url(art/harbor.webp) center/cover}
+.hero:before{position:absolute;inset:0;content:'';background:linear-gradient(90deg,#030b2011 30%,#05122ac9 63%,#050e20);z-index:-1}
+.hero picture{display:contents}.hero img{position:absolute;bottom:0;left:12%;height:89%;z-index:-1}
+.hero .bird{height:27%;bottom:42%;left:37%}
+.info{width:43%;margin-left:auto;padding:6% 4% 6% 0;text-align:start}
+h1{font-size:clamp(38px,6vw,88px);line-height:1.15;margin:.2em 0}
+h2{margin:1.5em 0 .65em;font-size:clamp(26px,3vw,42px)}
+small{color:#ffd389}
+p{font-weight:400;line-height:1.55;margin:.6em 0 1.25em;text-wrap:balance}
+.primary{display:inline-flex;background:linear-gradient(#ffe8ae,#e5aa54);color:#321c12;border-radius:40px;padding:10px 26px;box-shadow:0 3px #884221}
+.primary:hover{color:#19101c;filter:brightness(1.12)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.grid button{background:#102340;display:block;border-radius:18px;overflow:hidden;padding:0;box-shadow:0 0 0 1px #efc78733;text-align:start;color:inherit}
+.grid button:hover{box-shadow:0 0 0 2px #ffcd79}
+.grid img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.grid span{display:flex;align-items:center;gap:12px;padding:14px}
+.cast{grid-template-columns:repeat(4,1fr)}
+.cast img{object-fit:contain;aspect-ratio:1;padding:10px 10px 0;background:radial-gradient(ellipse at bottom,#3c5476,#0d1c34 82%)}
+dialog{background:#08162d;color:inherit;padding:0;border:1px solid #f1be71;border-radius:18px;width:min(1060px,96vw);max-width:96vw}
+dialog::backdrop{background:#02091bea}
+dialog img{width:100%;height:min(65vh,56vw);object-fit:contain;display:block}
+dialog nav{justify-content:center;padding:4px;gap:16px}
+dialog button{font-size:26px;justify-content:center;width:46px}
+.close{position:absolute;top:6px;right:6px;background:#071227ed;border-radius:50%}
+footer{margin:36px 0;border-top:1px solid #ffd18840}
+@media(max-width:800px){
+.grid{grid-template-columns:repeat(2,1fr);gap:12px}
+.hero{aspect-ratio:auto;min-height:365px}
+.info{width:49%}
+.hero img{height:auto;width:40%;max-height:92%;object-fit:contain;object-position:bottom}
+.hero .bird{height:auto;width:17%;left:33%;bottom:59%}
+}
+@media(max-width:550px){
+body{font-size:16px}
+.hero{display:block;background-position:22% top;background-size:auto 72%;background-repeat:no-repeat;background-color:#08162d}
+.hero:before{background:linear-gradient(transparent 40%,#08162d 70%)}
+.hero img{width:auto;height:56vw;left:0;top:5vw;mask-image:linear-gradient(black 65%,transparent)}
+.hero .bird{height:auto;width:27%;top:14vw;left:61%;mask-image:none}
+.info{width:100%;padding:65vw 15px 22px;text-align:center}
+.grid span{gap:6px;padding:10px;font-size:15px}
+#stages{grid-template-columns:1fr}
+header,nav{gap:8px}
+dialog img{height:56vh}
+}
+#motion{scroll-margin-top:14px}
+.studio{display:grid;grid-template-columns:36% 64%;direction:ltr;border:1px solid #ddba7e55;border-radius:22px;overflow:hidden;background:#102342}
+#stage{position:relative;grid-column:2;grid-row:1;min-height:340px;background:linear-gradient(#05132944,#07152944),url(art/harbor.webp) 12% center/cover;overflow:hidden}
+#stage.bird{background-image:linear-gradient(#05132966,#07152966),url(attic.webp)}
+#stage img,#stage canvas{position:absolute;bottom:1%;height:90%;max-width:80%;object-fit:contain;left:27%;filter:drop-shadow(1px 4px 4px #030b1c80)}
+#stage.bird>*{height:55%;bottom:9%}
+#stage.bird .fly{height:60%;bottom:24%}
+.controls{padding:clamp(15px,3vw,32px);direction:rtl;align-self:center}
+.controls h3{margin:0 0 10px}
+.controls div{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:20px}
+.controls button{font-size:16px;border-radius:14px;border:1px solid #d7b27870;color:#fff3d2;background:#08142c;padding:6px 16px}
+.controls [aria-pressed=true]{background:#ffda93;color:#23180e}
+#stop{border:none;background:transparent;color:#ffda93;padding:0}
+#stop:disabled{opacity:.5;cursor:default}
+@media(max-width:760px){
+.studio{display:block}
+#stage{min-height:0;height:clamp(185px,60vw,330px)}
+.controls div{margin-bottom:10px}
+.controls button{padding:5px 10px}
+}
+@media(max-width:450px){header nav a:first-child{display:none}}
+@media(orientation:landscape) and (max-height:460px){#motion h2{font-size:22px;margin-block:10px}.studio{display:grid;grid-template-columns:40% 60%}#stage{min-height:0;height:100%}.controls{padding:10px}.controls h3{margin-bottom:4px}.controls div{margin-bottom:5px}.controls button{padding:3px 8px}.controls #stop{min-height:44px}}
+</style>
+<header><a href="./?v=9"><img src="icon.png" alt="">رحلة الألغاز</a><nav><a href="#art">المشاهد</a><a href="#motion">الحركة</a><a href="./?v=9">العب الآن</a></nav></header>
+<main>
+<div class="hero"><picture><source media="(max-width:800px)" srcset="art/portrait.webp"><img src="art/traveler.webp" alt=""></picture><img class="bird" src="art/flight.webp" alt="">
+<div class="info"><small>الفصل الأول　✦　معرض الرسوم</small><h1>بيت الجدّة</h1>
+<p>ضوء في آخر الميناء، وهدهد يعرف طريق العودة. اتبع أثر المفتاح لتكتشف ما خبّأته الجدّة.</p>
+<a class="primary" href="./?v=9#story">شاهد المقدّمة　←</a></div></div>
+<h2 id="art">مشاهد الفصل</h2>
+<div class="grid" id="stages"></div>
+<section id="motion">
+<h2>الشخصيات في حركة</h2>
+<div class="studio">
+<div id="stage"><img class="actor" src="art/traveler.webp" alt="الرحّال"></div>
+<div class="controls">
+<h3>الرحّال</h3>
+<div><button data-move="walk">المشي</button><button data-move="joy">الفرح</button></div>
+<h3>الهدهد</h3>
+<div><button data-move="wave">التلويح</button><button data-move="point">الإشارة</button><button data-move="fly">الطيران</button><button data-move="cheer">الاحتفال</button></div>
+<button id="stop" disabled>إيقاف العرض</button>
+</div>
+</div>
+</section>
+<script src="motion.js?v=9"></script>
+<script>
+const stage=document.querySelector('#stage')
+const pause=document.querySelector('#stop')
+const still=stage.querySelector('img')
+const moves=document.querySelectorAll('[data-move]')
+function stopMotion(){
+ stage.querySelector('canvas')?.remove()
+ still.hidden=false
+ pause.disabled=true
+ for(const b of moves)b.setAttribute('aria-pressed','false')
+}
+pause.onclick=stopMotion
+for(const b of moves){
+ b.setAttribute('aria-pressed','false')
+ b.onclick=()=>{
+   stopMotion()
+   const move=b.dataset.move
+   const bird=!['walk','joy'].includes(move)
+   stage.classList.toggle('bird',bird)
+   still.src=bird?'art/guide.webp':'art/traveler.webp'
+   still.alt=bird?'الهدهد':'الرحّال'
+   b.setAttribute('aria-pressed','true')
+   pause.disabled=false
+   motion.play(stage,move,Infinity,true)
+ }
+}
+new IntersectionObserver(([entry])=>{
+ if(!entry.isIntersecting)stopMotion()
+}).observe(stage)
+</script>
+<h2>الرحّال والهدهد</h2>
+<div class="grid cast" id="cast"></div>
+<footer><a href="guide.html?v=9">دليل التصميم</a><a href="./?v=9">العودة إلى اللعبة ←</a></footer>
+</main>
+<dialog aria-labelledby="caption"><button class="close" aria-label="إغلاق">×</button><img alt=""><nav><button aria-label="السابق">→</button><span id="caption"></span><button aria-label="التالي">←</button></nav></dialog>
+<script>
+const works=[
+ ['attic.webp','المفتاح المفقود'],['room.webp','نبض البيت'],['art/ritual.webp','طقوس المساء'],
+ ['art/code.webp','شفرة الجدّة'],['art/harbor.webp','درب البحّار'],['art/chest.webp','نجمة من ذهب'],
+ ['art/traveler.webp','الرحّال'],['art/portrait.webp','لحظة تفكير'],['art/guide.webp','الهدهد'],['art/flight.webp','دليل الطريق']]
+const dialog=document.querySelector('dialog')
+let current
+function openWork(i){
+ current=(i+works.length)%works.length
+ const [src,title]=works[current]
+ dialog.querySelector('img').src=src
+ document.querySelector('#caption').textContent=title
+ if(!dialog.open)dialog.showModal()
+}
+works.forEach(([src,title],i)=>{
+ const b=document.createElement('button')
+ b.innerHTML='<img alt="" src="'+src+'"><span>'+(i<6?'<small>0'+(i+1)+'</small>':'')+title+'</span>'
+ b.onclick=()=>openWork(i)
+ document.querySelector(i<6?'#stages':'#cast').append(b)
+})
+const [closeBtn,prev,next]=dialog.querySelectorAll('button')
+closeBtn.onclick=()=>dialog.close()
+prev.onclick=()=>openWork(current-1)
+next.onclick=()=>openWork(current+1)
+dialog.onkeydown=e=>{
+ if(e.key==='ArrowLeft')next.click()
+ if(e.key==='ArrowRight')prev.click()
+}
+</script>
+</html>

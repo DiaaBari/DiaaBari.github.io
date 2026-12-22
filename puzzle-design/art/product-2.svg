@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="288" viewBox="0 0 512 288">
+ <defs><linearGradient id="light" x2=".2" y2="1"><stop stop-color="#fff4cd"/><stop offset="1" stop-color="#eda544"/></linearGradient>
+ <radialGradient id="night"><stop stop-color="#467390"/><stop offset="1" stop-color="#0b1936"/></radialGradient>
+ <path id="spark" d="M0-14 3-3 12 0 3 3 0 14-3 3-12 0-3-3Z" fill="#ffedbf"/></defs><rect width="512" height="288" rx="24" fill="url(#night)"/><rect x="9" y="9" width="494" height="270" rx="18" fill="none" stroke="#ddaa69"/><use href="#spark" x="67" y="55"/><use href="#spark" x="180" y="47"/><use href="#spark" x="331" y="220"/><use href="#spark" x="395" y="70"/><use href="#spark" x="445" y="203"/><use href="#spark" x="88" y="219"/><circle cx="256" cy="144" r="121" stroke="#ffda96" stroke-dasharray="3 9" stroke-width="4" fill="none"/><g transform="translate(47 98) scale(3.8333333333333335)" fill="#233a53" stroke="url(#light)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" />
+  <path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" />
+  <path d="M5 18v2" />
+  <path d="M19 18v2" />
+</g><g transform="translate(166 54) scale(7.5)" fill="#233a53" stroke="url(#light)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 2v2" />
+  <path d="M14 2v2" />
+  <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
+  <path d="M6 2v2" />
+</g><g transform="translate(373 98) scale(3.8333333333333335)" fill="#233a53" stroke="url(#light)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M12 12v6" />
+  <path d="M4.077 10.615A1 1 0 0 0 5 12h14a1 1 0 0 0 .923-1.385l-3.077-7.384A2 2 0 0 0 15 2H9a2 2 0 0 0-1.846 1.23Z" />
+  <path d="M8 20a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v1a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1z" />
+</g></svg>

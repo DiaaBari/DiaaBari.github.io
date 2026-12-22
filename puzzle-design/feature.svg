@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="500" viewBox="0 160 1366 667">
+<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#273d66"/><stop offset=".5" stop-color="#d88e68"/><stop offset="1" stop-color="#163046"/></linearGradient>
+<pattern id="ripples" width="170" height="58" patternUnits="userSpaceOnUse"><path d="M10 10h80m-10 25h70" stroke="#ffe7bc" stroke-width="5" opacity=".28"/></pattern></defs>
+<rect width="1366" height="1536" fill="url(#sky)"/>
+<circle cx="820" cy="390" r="152" fill="#ffe2ac"/>
+<path fill="#555678" d="M0 550 320 330 600 660 950 470 1180 610 1366 550V850H0Z"/>
+<path fill="#25365a" d="M0 590 160 780 374 660 610 825 1030 595 1230 660 1366 590V920H0Z"/>
+<path fill="#41718a" d="M0 890h1366v646H0z"/><path fill="url(#ripples)" d="M0 890h1366v646H0z"/>
+<path fill="#142841" d="M0 960Q440 1250 920 1160L710 1300 1366 960V1536H0Z"/>
+<clipPath id="coin"><circle cx="424" cy="480" r="207"/></clipPath><g clip-path="url(#coin)"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" x="184" y="240" width="480" height="480">
+<defs>
+<radialGradient id="sea"><stop stop-color="#356087"/><stop offset="1" stop-color="#06132e"/></radialGradient>
+<linearGradient id="gold" x2=".3" y2="1"><stop stop-color="#fff3bd"/><stop offset=".55" stop-color="#ffcf70"/><stop offset="1" stop-color="#bd672e"/></linearGradient>
+</defs>
+<path fill="url(#sea)" d="M0 0h512v512H0z"/>
+<g fill="none" stroke="url(#gold)"><circle cx="256" cy="256" r="187" stroke-width="12"/><circle cx="256" cy="256" r="165" stroke-width="14" stroke-dasharray="4 17.6"/></g>
+<g fill="url(#gold)">
+<path d="M256 23 309 203 489 256 309 309 256 489 203 309 23 256 203 203Z"/>
+<path d="M133 133 256 208 379 133 304 256 379 379 256 304 133 379 208 256Z"/>
+</g>
+<path fill="#a34c24" opacity=".55" d="M256 23v233l53-53zm233 233H256l53 53zM256 489V256l-53 53zM23 256h233l-53-53z"/>
+<circle cx="256" cy="256" r="80" fill="#0b1a36" stroke="#fff1b3" stroke-width="9"/>
+<path fill="#ffdb84" d="M240 261a32 32 0 1 1 32 0l10 42h-52Z"/>
+</svg>
+</g></svg>

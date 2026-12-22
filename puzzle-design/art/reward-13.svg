@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">
+ <defs><linearGradient id="light" x2=".2" y2="1"><stop stop-color="#fff4cd"/><stop offset="1" stop-color="#eda544"/></linearGradient>
+ <radialGradient id="night"><stop stop-color="#467390"/><stop offset="1" stop-color="#0b1936"/></radialGradient>
+ <path id="spark" d="M0-14 3-3 12 0 3 3 0 14-3 3-12 0-3-3Z" fill="#ffedbf"/></defs><circle cx="100" cy="100" r="93" fill="url(#night)" stroke="#85d7cb" stroke-width="5"/>
+ <circle cx="100" cy="100" r="82" fill="none" stroke="#85d7cb" stroke-dasharray="2 5"/>
+ <use href="#spark" x="44" y="60"/><use href="#spark" x="153" y="142"/><g transform="translate(48 48) scale(4.333333333333333)" fill="#233a53" stroke="url(#light)" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="M10 2v2" />
+  <path d="M14 2v2" />
+  <path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" />
+  <path d="M6 2v2" />
+</g></svg>

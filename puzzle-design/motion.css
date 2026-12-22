@@ -1,0 +1,52 @@
+.motion {
+  pointer-events: none;
+  display: block;
+  object-fit: contain;
+}
+.illustration .motion {
+  position: absolute;
+  bottom: 1%;
+  height: 93%;
+  max-width: 85%;
+  filter: drop-shadow(0 4px 5px #0a0d1b77);
+}
+.illustration .wave {
+  height: 58%;
+  bottom: 6%;
+  left: 12%;
+}
+.illustration .fly {
+  height: 52%;
+  bottom: 25%;
+}
+.bubble .motion {
+  height: 120px;
+  margin: auto;
+}
+.tools .motion {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 72px;
+  height: 72px;
+}
+figure .motion {
+  position: absolute;
+  bottom: 2%;
+  left: 22%;
+  height: 44%;
+  filter: drop-shadow(0 2px 6px #070e1e);
+}
+#page .motion.joy {
+  height: min(28dvh, 195px);
+  margin: auto;
+}
+.motion[hidden] {
+  display: none;
+}
+.illustration .traveler {
+  left: 33%;
+}
+.illustration .motion.fly {
+  height: 66%;
+}
