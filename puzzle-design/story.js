@@ -63,6 +63,9 @@ function renderFrame(i) {
   scene.style.backgroundImage =
     "url(" + (bg === "attic" ? "" : "art/") + bg + ".webp)";
   scene.append(character(who));
+  if (i === 0) motion.play(scene, "walk", 2);
+  if (i === 1) motion.play(scene, "wave");
+  if (i === 3) motion.play(scene, "fly", 3);
   const content = add(tale, "div", "", "story-copy");
   content.setAttribute("aria-live", "polite");
   add(
@@ -122,7 +125,8 @@ if (location.hash === "#story") openStory();
 window.addEventListener("hashchange", () => {
   if (location.hash === "#story") openStory();
 });
-let reminderTimer,
+let waveEnd,
+  reminderTimer,
   reminded = false;
 function resetReminder(n) {
   reminded = false;
@@ -130,7 +134,9 @@ function resetReminder(n) {
 }
 function scheduleReminder(n) {
   clearTimeout(reminderTimer);
+  clearTimeout(waveEnd);
   hintBtn.querySelector("img")?.remove();
+  hintBtn.querySelector(".motion")?.remove();
   if (!wave.checked || reminded || n < 1 || n > 6 || hintBtn.disabled) return;
   reminderTimer = setTimeout(() => {
     if (
@@ -143,6 +149,8 @@ function scheduleReminder(n) {
       return;
     reminded = true;
     hintBtn.append(character("flight"));
+    motion.play(hintBtn, "wave");
+    waveEnd = setTimeout(() => hintBtn.querySelector("img")?.remove(), 1300);
   }, 90000);
 }
 for (const event of ["pointerdown", "keydown", "visibilitychange"]) {

@@ -180,6 +180,7 @@ function chapterSolved() {
   if (!document.body.classList.contains("still")) {
     const flash = add(picture, "span", "✦", "flare");
     flash.onanimationend = () => flash.remove();
+    motion.play(picture,"cheer");
   }
 }
 function clearHand() {
@@ -195,6 +196,7 @@ function hint() {
   if (level < 2) {
     panel(tr("تلميح", "Hint"), "bubble");
     page.append(character(level ? "flight" : "guide"));
+    motion.play(page,level?"point":"wave");
     add(page, "p", puzzles[step][level ? 3 : 1]);
     btn(page, tr("فهمت", "Got it"), () => sheet.close());
     if (level) highlight();
@@ -267,6 +269,7 @@ function badge(container, file) {
 function rewardEnd() {
   panel(tr("اكتمل الفصل الأول", "Chapter complete"));
   badge(page, "reward-17");
+  motion.play(page,"joy");
   add(page, "h3", tr("تذكار • رسالة الجدّة", "Keepsake • Grandma’s letter"));
   add(
     page,

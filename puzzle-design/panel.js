@@ -104,7 +104,7 @@ const gallery=add(rows,'a',tr('معرض الرسوم ↗','Art gallery (Arabic) 
 gallery.href='gallery.html';gallery.target='_blank';gallery.rel='noopener'
 const guide=add(rows,'a',tr('دليل الألوان والمكوّنات ↗','Design reference ↗'))
 guide.href='guide.html';guide.target='_blank';guide.rel='noopener'
-add(rows,'small',tr('نسخة تجريبية 8','Preview 8'))
+add(rows,'small',tr('نسخة تجريبية 9','Preview 9'))
 const uid=read('uid',crypto.randomUUID?.()||'')
 if(uid){
  save('uid',uid)
