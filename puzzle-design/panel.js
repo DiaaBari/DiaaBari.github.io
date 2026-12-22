@@ -100,9 +100,11 @@ link(tr('استعادة المشتريات','Restore purchases'),()=>message(tr(
 link(tr('حذف بيانات القياس','Delete analytics data'),()=>message(tr('حذف بيانات القياس؟','Delete analytics data?'),tr('هذه معاينة للتأكيد فقط. لا توجد بيانات قياس ولن يتغيّر تقدّمك.','Confirmation preview only. No analytics are stored. Your progress is safe.'),tr('تأكيد','Confirm')))
 link(tr('سياسة الخصوصية','Privacy policy'),()=>message(tr('خصوصية النموذج','Demo privacy'),privacy))
 link(tr('تواصل معنا','Contact us'),()=>message(tr('تواصل معنا','Contact us'),tr('لم يُحدَّد بريد الدعم بعد.','No support address is configured yet.')))
+const gallery=add(rows,'a',tr('معرض الرسوم ↗','Art gallery (Arabic) ↗'))
+gallery.href='gallery.html';gallery.target='_blank';gallery.rel='noopener'
 const guide=add(rows,'a',tr('دليل الألوان والمكوّنات ↗','Design reference ↗'))
 guide.href='guide.html';guide.target='_blank';guide.rel='noopener'
-add(rows,'small',tr('نسخة تجريبية 7','Preview 7'))
+add(rows,'small',tr('نسخة تجريبية 8','Preview 8'))
 const uid=read('uid',crypto.randomUUID?.()||'')
 if(uid){
  save('uid',uid)
