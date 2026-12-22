@@ -76,12 +76,15 @@ const motion = (() => {
             previous = pos;
           }
           if (name === "walk" || name === "fly") {
-            const travel = name === "walk" ? 2.7 : 2.1;
-            const progress =
-              cycles === Infinity
-                ? (elapsed / (duration * travel)) % 1
-                : elapsed / (duration * cycles);
-            canvas.style.left = -20 + progress * 42 + "%";
+            if (cycles === Infinity) {
+              const leg = elapsed / (name === "walk" ? 2400 : 1550);
+              const reverse = Math.floor(leg) % 2 === 1;
+              const position = reverse ? 1 - leg % 1 : leg % 1;
+              canvas.style.left = 5 + position * 90 + "%";
+              canvas.style.transform = "translateX(-" + position * 100 + "%) scaleX(" + (reverse ? -1 : 1) + ")";
+            } else {
+              canvas.style.left = -20 + elapsed / (duration * cycles) * 42 + "%";
+            }
           }
           requestAnimationFrame(tick);
         }
