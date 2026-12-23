@@ -46,7 +46,7 @@
   try{
     const raw=Uint8Array.from(hash.match(/../g),b=>parseInt(b,16));
     const key=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
-    const response=await fetch('game.bin?v=57848e6d32',{cache:'no-cache'});
+    const response=await fetch('game.bin?v=48a9126d3d',{cache:'no-cache'});
     if(!response.ok)throw Error();
     const bar=document.getElementById('bar'),fill=document.getElementById('fill');
     const total=+response.headers.get('content-length')||0;
